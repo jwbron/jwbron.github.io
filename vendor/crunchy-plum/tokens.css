@@ -1,0 +1,250 @@
+/* crunchy-plum design tokens. Supports [data-theme="dark"|"light"] and prefers-color-scheme. */
+@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion;
+
+@layer cp.tokens {
+	:root {
+		color-scheme: dark light;
+
+		/* Theme-invariant pastel fills (paired with --on-accent #261d38 ink and a border). */
+		--coral-fill: #f2a28c;
+		--butter-fill: #f2d58c;
+		--mint-fill: #9fd6c0;
+		--sakura-fill: #efb0c7;
+		--peri-fill: #93a6ee;
+		--violet-fill: #b8a1e0;
+
+		/* Short aliases for fill surfaces. */
+		--coral: var(--coral-fill);
+		--butter: var(--butter-fill);
+		--mint: var(--mint-fill);
+		--sakura: var(--sakura-fill);
+		--peri: var(--peri-fill);
+		--violet: var(--violet-fill);
+
+		/* Typography */
+		--font-display: "Unbounded", system-ui, sans-serif;
+		--font-body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+		--font-mono: "Monaspace Neon", "MonaspiceNe Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+		--mono-features: "calt" 1, "liga" 1, "cv11" 1;
+
+		/* Three-tier border restraint */
+		--line: 2.5px solid var(--line-c);
+		--border-loud: 2.5px solid var(--line-c);
+		--border-quiet: 1.5px solid var(--line-muted);
+		--border-quiet-strong: 2px solid var(--line-muted);
+		--border-hairline: 1px solid var(--line-subtle);
+
+		/* Zero-blur hard offset shadows (Loud tier only) */
+		--shadow: 3px 3px 0 var(--line-c);
+		--shadow-hover: 4.5px 4.5px 0 var(--line-c);
+		--shadow-press: 1px 1px 0 var(--line-c);
+		--shadow-elevated: 5px 5px 0 var(--line-c);
+
+		/* Geometry and touch rhythm */
+		--radius: 14px;
+		--radius-small: 10px;
+		--radius-xs: 6px;
+		--radius-pill: 999px;
+
+		/* Signature cut (Asymmetry Level 1): one sweeping corner and one crisp laser-cut corner on Loud containers.
+		   Consumers resolve var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp) locally so scoped
+		   --radius overrides still apply. Set --shape-signature on an element to override the whole shape. */
+		--radius-cut: 22px;
+		--radius-crisp: 8px;
+
+		/* Speckled matte glaze: three coprime dot grids at 6% plum ink on filled controls and status banners. */
+		--glaze-speck: color-mix(in srgb, #261d38 6%, transparent);
+		--glaze:
+			radial-gradient(circle at 30% 40%, var(--glaze-speck) 0 0.7px, transparent 1.1px),
+			radial-gradient(circle at 70% 20%, var(--glaze-speck) 0 0.6px, transparent 1px),
+			radial-gradient(circle at 50% 80%, var(--glaze-speck) 0 0.8px, transparent 1.2px);
+		--glaze-size: 7px 7px, 11px 13px, 17px 19px;
+		--glaze-position: 0 0, 3px 5px, 6px 2px;
+		--gap: 12px;
+		--gutter: 16px;
+		--hit: 44px;
+
+		/* Motion: fast to click, soft to arrive */
+		--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+		--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1);
+		--duration-press: 110ms;
+		--duration-hover: 220ms;
+		--duration-lift: var(--duration-hover);
+		--duration-enter: 320ms;
+		--duration-sheet: 320ms;
+		--duration-theme: 250ms;
+
+		/* Default dark theme: warm plum-ink surfaces and powdery glaze accents. */
+		--bg: #251e37;
+		--bg-2: #2d2542;
+		--card: #322a4b;
+		--code-bg: #1d182b;
+		--inline-code-bg: #362d52;
+		--pending-bg: #49443c;
+		--error-bg: #43242b;
+
+		--ink: #ece4cd;
+		--ink-2: #b9afcb;
+		--on-accent: #261d38;
+		--cobalt: #6f86ff;
+		--contrast-fg: #261d38;
+		--warning: #f2d58c;
+
+		--line-c: #ece4cd;
+		--line-muted: #6c618a;
+		--line-subtle: #42375f;
+
+		/* Two-token pastel text (dark mode reuses pastels at 5.69:1 to 11.12:1). */
+		--coral-text: #f2a28c;
+		--butter-text: #f2d58c;
+		--mint-text: #9fd6c0;
+		--sakura-text: #efb0c7;
+		--peri-text: #93a6ee;
+		--violet-text: #b8a1e0;
+
+		/* Kanagawa-vivid syntax palette */
+		--syn-comment: #918f87;
+		--syn-keyword: #957fb8;
+		--syn-function: #7e9cd8;
+		--syn-string: #98bb6c;
+		--syn-number: #d27e99;
+		--syn-type: #7aa89f;
+		--syn-operator: #9cabca;
+		--syn-property: #7fb4ca;
+
+		/* Markdown tokens */
+		--md-heading: #89a8e4;
+		--md-link: #7fb4ca;
+		--md-code: #e291ab;
+		--md-bullet: #a993cc;
+		--md-quote: #b9afcb;
+
+		/* Diff tokens */
+		--diff-add: #98bb6c;
+		--diff-add-bg: color-mix(in srgb, #98bb6c 18%, var(--code-bg));
+		--diff-del: #ef7885;
+		--diff-del-bg: color-mix(in srgb, #e46876 20%, var(--code-bg));
+	}
+
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+	}
+
+	/* Follow OS light preference automatically unless dark is explicitly pinned. */
+	@media (prefers-color-scheme: light) {
+		:root:not([data-theme="dark"]) {
+			color-scheme: light;
+
+			--bg: #f1ecf7;
+			--bg-2: #e6def2;
+			--card: #fcf9ff;
+			--code-bg: #f4effa;
+			--inline-code-bg: #e7dff3;
+			--pending-bg: #ede5d8;
+			--error-bg: #f3dfe5;
+
+			--ink: #261d38;
+			--ink-2: #5d5373;
+			--on-accent: #261d38;
+			--cobalt: #3a52e6;
+			--contrast-fg: #ffffff;
+			--warning: #7a5a00;
+
+			--line-c: #261d38;
+			--line-muted: #8b7fa6;
+			--line-subtle: #d6cde6;
+
+			/* Two-token pastel text (AA-verified dark inks in light mode, 4.85:1 to 7.03:1). */
+			--coral-text: #a8361c;
+			--butter-text: #7a5a00;
+			--mint-text: #1a6b60;
+			--sakura-text: #9d2758;
+			--peri-text: #2c4cc4;
+			--violet-text: #6941a8;
+
+			--syn-comment: #6e6a7a;
+			--syn-keyword: #6f42c1;
+			--syn-function: #2c58b8;
+			--syn-string: #2a6b31;
+			--syn-number: #b03060;
+			--syn-type: #1d7569;
+			--syn-operator: #56607d;
+			--syn-property: #1f6282;
+
+			--md-heading: #2c4cc4;
+			--md-link: #1f6282;
+			--md-code: #9d2758;
+			--md-bullet: #6941a8;
+			--md-quote: #5d5373;
+
+			--diff-add: #2a6b31;
+			--diff-add-bg: color-mix(in srgb, #2a6b31 12%, var(--code-bg));
+			--diff-del: #b5263b;
+			--diff-del-bg: color-mix(in srgb, #b5263b 11%, var(--code-bg));
+		}
+	}
+
+	/* Explicit light theme override. */
+	:root[data-theme="light"] {
+		color-scheme: light;
+
+		--bg: #f1ecf7;
+		--bg-2: #e6def2;
+		--card: #fcf9ff;
+		--code-bg: #f4effa;
+		--inline-code-bg: #e7dff3;
+		--pending-bg: #ede5d8;
+		--error-bg: #f3dfe5;
+
+		--ink: #261d38;
+		--ink-2: #5d5373;
+		--on-accent: #261d38;
+		--cobalt: #3a52e6;
+		--contrast-fg: #ffffff;
+		--warning: #7a5a00;
+
+		--line-c: #261d38;
+		--line-muted: #8b7fa6;
+		--line-subtle: #d6cde6;
+
+		--coral-text: #a8361c;
+		--butter-text: #7a5a00;
+		--mint-text: #1a6b60;
+		--sakura-text: #9d2758;
+		--peri-text: #2c4cc4;
+		--violet-text: #6941a8;
+
+		--syn-comment: #6e6a7a;
+		--syn-keyword: #6f42c1;
+		--syn-function: #2c58b8;
+		--syn-string: #2a6b31;
+		--syn-number: #b03060;
+		--syn-type: #1d7569;
+		--syn-operator: #56607d;
+		--syn-property: #1f6282;
+
+		--md-heading: #2c4cc4;
+		--md-link: #1f6282;
+		--md-code: #9d2758;
+		--md-bullet: #6941a8;
+		--md-quote: #5d5373;
+
+		--diff-add: #2a6b31;
+		--diff-add-bg: color-mix(in srgb, #2a6b31 12%, var(--code-bg));
+		--diff-del: #b5263b;
+		--diff-del-bg: color-mix(in srgb, #b5263b 11%, var(--code-bg));
+	}
+
+	@media (min-width: 760px) {
+		:root {
+			--gutter: 24px;
+		}
+	}
+
+	/* Glaze is texture, never information: drop it when the user asks for more contrast. */
+	@media (prefers-contrast: more) {
+		:root {
+			--glaze: none;
+		}
+	}
+}

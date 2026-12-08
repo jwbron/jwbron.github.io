@@ -1,65 +1,29 @@
 /* Personal site.
-   Palette borrows from kanagawa: a violet ink for dark mode, warm off-white text, pastel accents. */
+   Design tokens (palette, type, borders, shadows, radii) come from crunchy-plum:
+   vendor/crunchy-plum/tokens.css, loaded before this file. Only site-specific values are set here. */
 
 :root {
-  --bg: #f1ecf7;
-  --bg-2: #e6def2;
-  --card: #fcf9ff;
-  --ink: #261d38;
-  --ink-2: #5d5373;
-  --line-c: #261d38;
-
-  --coral: #f2a28c;
-  --peri: #93a6ee;
-  --butter: #f2d58c;
-  --mint: #9fd6c0;
-  --sakura: #efb0c7;
-  --violet: #b8a1e0;
-  --cobalt: #3a52e6;
-  --on: #261d38;
-
-  --contrast-bg: #2f2546;
-  --contrast-fg: #efe7d2;
-  --contrast-accent: #f2d58c;
-
-  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
-  --text: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --gutter: clamp(1rem, 4vw, 3.5rem);
-  --line: 2.5px solid var(--line-c);
-  color-scheme: light;
+
+  /* the one inverted panel: lilac on dark, deep plum on light */
+  --band-bg: #b8a1e0;
+  --band-fg: #261d38;
+  --band-accent: #261d38;
 }
 
-/* Dark follows the system unless the visitor picked light. theme.js sets data-theme when they pick. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #251e37;
-    --bg-2: #2d2542;
-    --card: #322a4b;
-    --ink: #ece4cd;
-    --ink-2: #b9afcb;
-    --line-c: #ece4cd;
-
-    --cobalt: #6f86ff;
-    --contrast-bg: #b8a1e0;
-    --contrast-fg: #261d38;
-    --contrast-accent: #261d38;
-    color-scheme: dark;
+/* Light follows the system unless the visitor picked dark, the same rule tokens.css uses. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --band-bg: #2f2546;
+    --band-fg: #efe7d2;
+    --band-accent: #f2d58c;
   }
 }
 
-:root[data-theme="dark"] {
-  --bg: #251e37;
-  --bg-2: #2d2542;
-  --card: #322a4b;
-  --ink: #ece4cd;
-  --ink-2: #b9afcb;
-  --line-c: #ece4cd;
-
-  --cobalt: #6f86ff;
-  --contrast-bg: #b8a1e0;
-  --contrast-fg: #261d38;
-  --contrast-accent: #261d38;
-  color-scheme: dark;
+:root[data-theme="light"] {
+  --band-bg: #2f2546;
+  --band-fg: #efe7d2;
+  --band-accent: #f2d58c;
 }
 
 *,
@@ -78,7 +42,7 @@ body {
   overflow-x: clip;
   color: var(--ink);
   background: var(--bg);
-  font-family: var(--text);
+  font-family: var(--font-body);
   font-size: 1.075rem;
   line-height: 1.6;
 }
@@ -92,7 +56,7 @@ a {
 
   &:hover {
     text-underline-offset: 0.34em;
-    text-decoration-color: var(--coral);
+    text-decoration-color: var(--coral-text);
   }
 }
 
@@ -117,9 +81,9 @@ p {
   top: -3rem;
   z-index: 20;
   padding: 0.5rem 0.9rem;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--butter);
-  border: 2.5px solid var(--on);
+  border: 2.5px solid var(--on-accent);
 
   &:focus {
     top: 1rem;
@@ -160,7 +124,7 @@ p {
 
 .mark-name {
   margin-left: 0.5rem;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -206,9 +170,9 @@ p {
   padding: 0;
   color: var(--ink);
   background: var(--card);
-  border: var(--line);
+  border: var(--border-loud);
   border-radius: 50%;
-  box-shadow: 2px 2px 0 var(--line-c);
+  box-shadow: var(--shadow);
   cursor: pointer;
 
   & svg {
@@ -295,14 +259,14 @@ p {
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--coral);
-  border: var(--line);
+  border: var(--border-loud);
 }
 
 .spine {
   margin: 0;
   writing-mode: vertical-rl;
   rotate: 180deg;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(3rem, min(6.4vw, 9.5vh), 6.4rem);
   line-height: 0.86;
@@ -330,8 +294,8 @@ p {
   font-weight: 600;
   font-size: 0.92rem;
   background: var(--card);
-  border: var(--line);
-  border-radius: 999px;
+  border: var(--border-loud);
+  border-radius: var(--radius-pill);
 }
 
 .ra-note {
@@ -343,7 +307,7 @@ p {
 
 .statement {
   margin: 0 0 1.4rem;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(min(1.9rem, 8vw), 4.2vw, 3.5rem);
   line-height: 1.08;
@@ -352,7 +316,7 @@ p {
   letter-spacing: -0.035em;
 
   & mark {
-    color: var(--on);
+    color: var(--on-accent);
     padding: 0 0.15em;
     background: var(--butter);
     border-radius: 0.2em 0.6em 0.2em 0.6em;
@@ -376,7 +340,7 @@ p {
   flex-wrap: wrap;
   gap: 0.8rem 2rem;
   margin: 2rem 0 0;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 600;
 
   & a {
@@ -396,7 +360,7 @@ p {
 
 .heading {
   margin: 0 0 2.2rem;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(min(1.9rem, 8vw), 4.4vw, 3.3rem);
   line-height: 1;
@@ -429,11 +393,11 @@ p {
 .panel {
   position: relative;
   padding: 1.6rem 1.7rem 1.7rem;
-  border: var(--line);
+  border: var(--border-loud);
 
   & h3 {
     margin: 0 0 0.6rem;
-    font-family: var(--display);
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(1.15rem, 1.8vw, 1.45rem);
     line-height: 1.15;
@@ -462,9 +426,9 @@ p {
 /* a checkerboard tab hanging off the corner */
 .evals {
   grid-column: span 2;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--mint);
-  border-color: var(--on);
+  border-color: var(--on-accent);
   border-radius: 4px;
 
   &::after {
@@ -474,8 +438,8 @@ p {
     right: 1.2rem;
     width: 3.4rem;
     height: 2.2rem;
-    background: repeating-conic-gradient(var(--on) 0 25%, #fcf9ff 0 50%) 0 0 / 1.1rem 1.1rem;
-    border: 2.5px solid var(--on);
+    background: repeating-conic-gradient(var(--on-accent) 0 25%, #fcf9ff 0 50%) 0 0 / 1.1rem 1.1rem;
+    border: 2.5px solid var(--on-accent);
     rotate: 6deg;
   }
 }
@@ -483,20 +447,20 @@ p {
 .review {
   grid-column: span 2;
   grid-row: span 2;
-  color: var(--contrast-fg);
-  background: var(--contrast-bg);
+  color: var(--band-fg);
+  background: var(--band-bg);
   border-radius: 40px 4px 4px 4px;
 
   & h3 {
-    color: var(--contrast-accent);
+    color: var(--band-accent);
   }
 }
 
 .training {
   grid-column: span 4;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--sakura);
-  border-color: var(--on);
+  border-color: var(--on-accent);
   border-radius: 40px 4px 40px 4px;
 }
 
@@ -504,9 +468,9 @@ p {
 .delivery {
   grid-column: span 4;
   padding-right: clamp(7rem, 16vw, 12rem);
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--butter);
-  border-color: var(--on);
+  border-color: var(--on-accent);
   border-radius: 4px 4px 40px 4px;
 
   &::after {
@@ -516,7 +480,7 @@ p {
     right: 1.4rem;
     bottom: 1.4rem;
     width: clamp(4.5rem, 11vw, 8.5rem);
-    background: radial-gradient(circle, var(--on) 0 3.5px, transparent 4px) 0 0 / 18px 18px;
+    background: radial-gradient(circle, var(--on-accent) 0 3.5px, transparent 4px) 0 0 / 18px 18px;
     opacity: 0.85;
   }
 }
@@ -549,7 +513,7 @@ p {
   gap: 0.5rem;
   width: clamp(6.5rem, 14vw, 11rem);
   padding: 0.9rem;
-  color: var(--on);
+  color: var(--on-accent);
   background: #fcf9ff;
   rotate: 4deg;
   mask:
@@ -616,10 +580,10 @@ p {
     place-items: center;
     width: 2.2rem;
     aspect-ratio: 1;
-    font-family: var(--display);
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 0.95rem;
-    color: var(--on);
+    color: var(--on-accent);
     border-radius: 50%;
     background: var(--coral);
   }
@@ -642,7 +606,7 @@ p {
   grid-template-columns: 1fr auto;
   max-width: 64rem;
   margin: 0 auto;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--butter);
   mask:
     radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
@@ -654,7 +618,7 @@ p {
 
   & h2 {
     margin: 0 0 0.8rem;
-    font-family: var(--display);
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(min(2.2rem, 10vw), 6vw, 4.2rem);
     line-height: 1;
@@ -669,7 +633,7 @@ p {
 }
 
 .ticket :focus-visible {
-  outline-color: var(--on);
+  outline-color: var(--on-accent);
 }
 
 .ticket-stub {
@@ -680,12 +644,12 @@ p {
   margin: 0;
   padding: 2rem clamp(1.8rem, 4vw, 3rem);
   list-style: none;
-  border-left: 3px dashed var(--on);
-  font-family: var(--display);
+  border-left: 3px dashed var(--on-accent);
+  font-family: var(--font-display);
   font-weight: 600;
 
   & a {
-    text-decoration-color: var(--on);
+    text-decoration-color: var(--on-accent);
     text-decoration-thickness: 3px;
     overflow-wrap: anywhere;
   }
@@ -711,9 +675,9 @@ p {
   padding: 0 0.55rem;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--butter);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   vertical-align: 0.1em;
 }
 
@@ -739,7 +703,7 @@ p {
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--coral);
-    border: 2.5px solid var(--line-c);
+    border: var(--border-loud);
   }
 
   /* four markers, used in turn down the list */
@@ -760,7 +724,7 @@ p {
   }
 
   & a {
-    font-family: var(--display);
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(1.2rem, 2.2vw, 1.55rem);
     line-height: 1.2;
@@ -896,7 +860,7 @@ p {
   .ticket-stub {
     position: relative;
     border-left: 0;
-    border-top: 3px dashed var(--on);
+    border-top: 3px dashed var(--on-accent);
 
     &::before,
     &::after {

@@ -58,8 +58,8 @@ html.motion .progress { display: block; }
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   background: var(--card);
-  border: var(--line);
-  border-radius: 999px;
+  border: var(--border-loud);
+  border-radius: var(--radius-pill);
 
   & a { text-decoration: none; }
 }
@@ -67,7 +67,7 @@ html.motion .progress { display: block; }
 .title {
   /* stops short of the decorative shapes on the right */
   max-width: min(17ch, 68vw);
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2.2rem, 5.2vw, 4.6rem);
   line-height: 1.02;
@@ -94,7 +94,7 @@ html.motion .progress { display: block; }
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  border: var(--line);
+  border: var(--border-loud);
 
   &.circle { border-radius: 50%; background: var(--coral); }
   &.diamond { background: var(--butter); rotate: 45deg; }
@@ -126,7 +126,7 @@ html.motion .progress { display: block; }
   & > h2 {
     margin-top: 0;
     margin-bottom: 1.4rem;
-    font-family: var(--display);
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(1.6rem, 3.2vw, 2.6rem);
     line-height: 1.05;
@@ -147,7 +147,7 @@ html.motion .progress { display: block; }
   /* the same column as the prose, so it lines up with the text around it */
   max-width: 40rem;
   margin: 2.6rem auto !important;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.4rem, 2.6vw, 2.2rem) !important;
   line-height: 1.2;
@@ -190,7 +190,7 @@ html.motion .progress { display: block; }
   gap: 1rem;
   padding: 1.2rem 1.4rem;
   background: var(--card);
-  border: var(--line);
+  border: var(--border-loud);
   border-radius: 6px 36px 6px 6px;
   overflow: clip;
 
@@ -213,16 +213,16 @@ html.motion .progress { display: block; }
   align-self: flex-start;
   padding: 0.35rem 1rem;
   font-weight: 700;
-  color: var(--contrast-fg);
-  background: var(--contrast-bg);
-  border-radius: 999px;
+  color: var(--band-fg);
+  background: var(--band-bg);
+  border-radius: var(--radius-pill);
 }
 
 .mock {
   padding: 0.9rem 1.1rem;
   font-size: 0.95rem;
   background: var(--card);
-  border: var(--line);
+  border: var(--border-loud);
   border-radius: 4px;
 
   & p { font-size: 0.95rem; }
@@ -244,8 +244,8 @@ html.motion .progress { display: block; }
   position: relative;
   height: 1.3rem;
   background: var(--bg);
-  border: 2.5px solid var(--line-c);
-  border-radius: 999px;
+  border: var(--border-loud);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 
   /* A second fill that only the next step animates, so two steps never drive the same width. */
@@ -266,7 +266,7 @@ html.motion .inbox { display: flex; overflow: hidden; }
   font-size: 0.95rem;
   font-weight: 700;
   background: var(--card);
-  border: 2.5px solid var(--line-c);
+  border: var(--border-loud);
   border-radius: 4px 12px 4px 4px;
 }
 
@@ -277,18 +277,18 @@ html.motion .inbox { display: flex; overflow: hidden; }
   gap: 0.4rem;
   align-content: start;
   padding: 0.7rem;
-  border: var(--line);
+  border: var(--border-loud);
   border-radius: 6px;
 
-  & b { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+  & b { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
   & span { font-size: 0.85rem; color: var(--ink); }
-  &.now { color: var(--on); background: var(--coral); }
-  &.later { color: var(--on); background: var(--butter); }
+  &.now { color: var(--on-accent); background: var(--coral); }
+  &.later { color: var(--on-accent); background: var(--butter); }
   &.never { background: var(--card); border-style: dashed; }
 }
 
-.lane-row { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: var(--line); border-radius: 6px; }
-.lane-title { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.lane-row { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: var(--border-loud); border-radius: 6px; }
+.lane-title { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
 .lane-flow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .lane-flow i { font-style: normal; font-weight: 800; }
 .lane-b { background: color-mix(in srgb, var(--mint) 25%, transparent); }
@@ -299,13 +299,13 @@ html.motion .inbox { display: flex; overflow: hidden; }
 .node-box {
   padding: 0.7rem 0.9rem;
   background: var(--card);
-  border: var(--line);
+  border: var(--border-loud);
   border-radius: 6px;
 
-  & b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+  & b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
   & span { font-size: 0.75rem; color: var(--ink-2); }
-  &.intent { color: var(--on); background: var(--butter); }
-  &.intent span { color: var(--on); }
+  &.intent { color: var(--on-accent); background: var(--butter); }
+  &.intent span { color: var(--on-accent); }
 }
 
 .check {
@@ -323,9 +323,9 @@ html.motion .inbox { display: flex; overflow: hidden; }
     height: 2.1rem;
     font-style: normal;
     font-weight: 800;
-    color: var(--on);
+    color: var(--on-accent);
     background: var(--mint);
-    border: 2.5px solid var(--line-c);
+    border: var(--border-loud);
     border-radius: 50%;
   }
 }
@@ -337,7 +337,7 @@ html.motion .inbox { display: flex; overflow: hidden; }
   align-items: center;
   padding: 1.7rem 0.7rem 0.7rem;
   border: 3px dashed var(--cobalt);
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .fence-tag { position: absolute; top: 0.35rem; left: 0.8rem; font-size: 0.8rem; font-weight: 800; color: var(--cobalt); }
@@ -358,24 +358,24 @@ html.motion .inbox { display: flex; overflow: hidden; }
     text-align: center;
     font-size: 0.8rem;
     font-weight: 800;
-    border: var(--line);
+    border: var(--border-loud);
     border-radius: 50%;
     overflow: hidden;
   }
 
   & > div > span { position: relative; grid-area: 1 / 1; }
-  & .ok { color: var(--on); background: var(--mint); }
+  & .ok { color: var(--on-accent); background: var(--mint); }
   & .skipped { background: var(--card); }
   & .hatch { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, var(--coral) 0 8px, var(--card) 8px 16px); }
   & .look { display: none; }
   & .truth { color: var(--ink); }
-  & .ok .truth { color: var(--on); }
+  & .ok .truth { color: var(--on-accent); }
 }
 
 html.motion .runs .look { display: block; }
-html.motion .runs .skipped { color: var(--on); background: var(--mint); }
+html.motion .runs .skipped { color: var(--on-accent); background: var(--mint); }
 
-.grid-label { font-family: var(--display); font-weight: 600; font-size: 1.25rem !important; }
+.grid-label { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem !important; }
 .grid-label .before { display: none; }
 html.motion .grid-label .before { display: inline; }
 html.motion .grid-label .after { display: none; }
@@ -385,7 +385,7 @@ html.motion .grid-label .after { display: none; }
   grid-template-columns: repeat(14, minmax(0, 1fr));
   gap: 0.6rem;
 
-  & i { aspect-ratio: 1; background: var(--mint); border: 2.5px solid var(--line-c); border-radius: 50%; }
+  & i { aspect-ratio: 1; background: var(--mint); border: var(--border-loud); border-radius: 50%; }
 }
 
 html.motion .dots i { background: var(--coral); }
@@ -403,7 +403,7 @@ html.motion .dots i { background: var(--coral); }
 }
 
 .fig-label {
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1rem !important;
   letter-spacing: -0.01em;
@@ -425,12 +425,12 @@ html.motion .dots i { background: var(--coral); }
   font-size: 0.95rem;
   font-weight: 700;
   background: var(--card);
-  border: 2.5px solid var(--line-c);
+  border: var(--border-loud);
   border-radius: 4px 12px 4px 4px;
 }
 
 /* reseed: a context window as a bar, compacted or rebuilt from a core */
-.win-row { display: grid; gap: 0.7rem; padding: 0.9rem 1rem; border: var(--line); border-radius: 6px; }
+.win-row { display: grid; gap: 0.7rem; padding: 0.9rem 1rem; border: var(--border-loud); border-radius: 6px; }
 .win-row.reseed { background: color-mix(in srgb, var(--mint) 25%, transparent); }
 
 .win {
@@ -439,7 +439,7 @@ html.motion .dots i { background: var(--coral); }
   height: 2rem;
   margin-top: 1.3rem;
   background: var(--bg);
-  border: 2.5px solid var(--line-c);
+  border: var(--border-loud);
   border-radius: 6px;
 }
 
@@ -455,9 +455,9 @@ html.motion .dots i { background: var(--coral); }
   width: 18%;
   font-size: 0.75rem;
   font-weight: 800;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--butter);
-  border-right: 2.5px solid var(--line-c);
+  border-right: var(--border-loud);
 }
 
 /* a marker on the window: a label above a dashed line through the bar */
@@ -489,20 +489,20 @@ html.motion .dots i { background: var(--coral); }
 @media (max-width: 900px) { .mark.thresh { left: 42%; } }
 
 .keep .lost { opacity: 0.35; text-decoration: line-through; }
-.keep .gist { color: var(--on); background: var(--butter); }
+.keep .gist { color: var(--on-accent); background: var(--butter); }
 
 /* teams: who reviews whom, as a drawing */
 .teamsmap { width: 100%; height: auto; max-height: 100%; }
-.teamsmap text { font-family: var(--text); font-size: 20px; font-weight: 700; fill: var(--ink); }
+.teamsmap text { font-family: var(--font-body); font-size: 20px; font-weight: 700; fill: var(--ink); }
 .teamsmap .tm-node rect { fill: var(--card); stroke: var(--line-c); stroke-width: 2.5; }
 .teamsmap .tm-node.maker rect { fill: var(--butter); }
-.teamsmap .tm-node.maker text { fill: #261d38; }
+.teamsmap .tm-node.maker text { fill: var(--on-accent); }
 .teamsmap .tm-all { stroke: var(--ink); stroke-width: 1.5; opacity: 0.08; }
 .teamsmap .tm-kept { stroke: var(--cobalt); stroke-width: 3.5; stroke-linecap: round; }
 .teamsmap .tm-obj line { stroke: var(--coral); stroke-width: 6; stroke-linecap: round; }
 .teamsmap .tm-obj rect { fill: var(--coral); stroke: var(--line-c); stroke-width: 2.5; }
-.teamsmap .tm-obj text { fill: #261d38; font-size: 17px; }
-.teamsmap .tm-count { font-family: var(--display); font-size: 21px; font-weight: 600; }
+.teamsmap .tm-obj text { fill: var(--on-accent); font-size: 17px; }
+.teamsmap .tm-count { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
 .teamsmap .tm-count-all { display: none; }
 /* the drawing shrinks on a phone, so its lettering grows to stay readable */
 @media (max-width: 900px) {
@@ -515,7 +515,7 @@ html.motion .teamsmap .tm-count-all { display: inline; }
 /* clock: the model running the loop, beside code running it */
 .orch { display: grid; gap: 0.6rem; }
 .orch-label { font-size: 0.8rem; font-weight: 800; color: var(--cobalt); }
-.orch-track { height: 0.5rem; background: var(--cobalt); border-radius: 999px; }
+.orch-track { height: 0.5rem; background: var(--cobalt); border-radius: var(--radius-pill); }
 .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 @media (max-width: 900px) { .events { grid-template-columns: 1fr; gap: 0.9rem; } }
 
@@ -526,7 +526,7 @@ html.motion .teamsmap .tm-count-all { display: inline; }
   align-content: start;
   padding: 0.6rem 0.7rem;
   background: var(--card);
-  border: 2.5px solid var(--line-c);
+  border: var(--border-loud);
   border-radius: 4px 14px 4px 4px;
 
   & .ev-name { font-weight: 800; font-size: 0.9rem; line-height: 1.25; }
@@ -544,14 +544,14 @@ html.motion .teamsmap .tm-count-all { display: inline; }
   font-style: normal;
   font-weight: 800;
   font-size: 0.8rem;
-  color: var(--on);
+  color: var(--on-accent);
   background: var(--mint);
-  border: 2.5px solid var(--line-c);
+  border: var(--border-loud);
   border-radius: 50%;
 }
 
 .mem { font-size: 0.85rem !important; font-weight: 700; color: var(--ink-2); }
-.lane-flow .stall { color: var(--on); background: var(--coral); }
+.lane-flow .stall { color: var(--on-accent); background: var(--coral); }
 
 /* agreement: eight approvals, then what the checks found */
 /* on a phone the eight marks shrink to stay on one row */
@@ -568,15 +568,15 @@ html.motion .teamsmap .tm-count-all { display: inline; }
     height: 2.6rem;
     font-style: normal;
     font-weight: 800;
-    color: var(--on);
+    color: var(--on-accent);
     background: var(--mint);
-    border: 2.5px solid var(--line-c);
+    border: var(--border-loud);
     border-radius: 50%;
   }
 }
 
 .found { margin-top: 0.6rem; }
-.found span { color: var(--on); background: var(--coral); }
+.found span { color: var(--on-accent); background: var(--coral); }
 
 /* rows of "this thing, and who it belongs to": the contract's fields, and a list of questions considered */
 .fields,
@@ -604,10 +604,10 @@ html.motion .teamsmap .tm-count-all { display: inline; }
     font-style: normal;
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--on);
+    color: var(--on-accent);
     background: var(--butter);
     border: 2px solid var(--line-c);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
   }
 
   & .own-locked { color: var(--ink); background: var(--bg-2); }
@@ -623,7 +623,7 @@ html.motion .teamsmap .tm-count-all { display: inline; }
 /* boundaries: the gateway's actions, with merge simply not among them */
 .verbs > .slot { display: inline-grid; padding: 0; background: none; border: 0; }
 .slot > * { grid-area: 1 / 1; padding: 0.3rem 0.6rem; font-size: 0.95rem; font-weight: 700; border-radius: 4px 12px 4px 4px; }
-.verb-merge { display: none; color: var(--on); background: var(--coral); border: 2.5px solid var(--line-c); }
+.verb-merge { display: none; color: var(--on-accent); background: var(--coral); border: var(--border-loud); }
 .verb-merge em { font-weight: 400; }
 html.motion .verb-merge { display: block; }
 .verb-gone { color: var(--ink-2); border: 2.5px dashed var(--ink-2); }
@@ -639,11 +639,11 @@ html.motion .verb-merge { display: block; }
   min-width: min(100%, 15rem);
   padding: 0.6rem 0.9rem;
   font-weight: 700;
-  color: var(--on);
-  border: var(--line);
+  color: var(--on-accent);
+  border: var(--border-loud);
   border-radius: 4px 18px 4px 4px;
 
-  & b { font-family: var(--display); font-weight: 800; }
+  & b { font-family: var(--font-display); font-weight: 800; }
   &:nth-child(1) { --w: 46%; color: var(--ink); background: var(--card); border-style: dashed; }
   &:nth-child(2) { --w: 64%; background: var(--mint); }
   &:nth-child(3) { --w: 82%; background: var(--butter); }
@@ -685,17 +685,17 @@ html.motion .verb-merge { display: block; }
     padding: 0.8rem 0.9rem;
     text-decoration: none;
     background: var(--card);
-    border: var(--line);
+    border: var(--border-loud);
     border-radius: 4px 18px 4px 4px;
     transition: translate 0.15s ease, box-shadow 0.15s ease;
   }
 
-  & .sm-node:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--line-c); }
-  & .sm-node.you { color: var(--on); background: var(--butter); }
+  & .sm-node:hover { translate: -1.5px -1.5px; box-shadow: var(--shadow); }
+  & .sm-node.you { color: var(--on-accent); background: var(--butter); }
   & .sm-node.wide { background: color-mix(in srgb, var(--mint) 30%, var(--card)); border-style: dashed; }
-  & b { font-family: var(--display); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  & b { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
   & span { font-size: 0.85rem; line-height: 1.35; color: var(--ink-2); }
-  & .you span { color: var(--on); }
+  & .you span { color: var(--on-accent); }
 
   & figcaption {
     margin-top: 0.9rem;
@@ -726,14 +726,14 @@ html.motion .verb-merge { display: block; }
     padding: 1rem 1.2rem;
     text-decoration: none;
     background: var(--card);
-    border: var(--line);
+    border: var(--border-loud);
     border-radius: 4px 22px 4px 4px;
-    box-shadow: 4px 4px 0 var(--line-c);
+    box-shadow: var(--shadow);
     transition: translate 0.15s ease, box-shadow 0.15s ease;
   }
 
-  & a:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--line-c); }
+  & a:hover { translate: -1.5px -1.5px; box-shadow: var(--shadow-hover); }
   & .next { text-align: right; border-radius: 22px 4px 4px 4px; }
   & span { font-weight: 700; font-size: 0.8rem; color: var(--ink-2); }
-  & b { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  & b { font-family: var(--font-display); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
 }

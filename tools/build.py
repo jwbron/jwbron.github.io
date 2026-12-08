@@ -108,6 +108,7 @@ def page(essay, index, essays, v):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/tokens.css?v={v["vendor/crunchy-plum/tokens.css"]}">
   <link rel="stylesheet" href="../style.css?v={v["style.css"]}">
   <link rel="stylesheet" href="../essay.css?v={v["essay.css"]}">
   <script src="../theme.js?v={v["theme.js"]}"></script>
@@ -206,7 +207,7 @@ def sitemap(essays):
 
 def main():
     essays = [load(slug) for slug in SERIES]
-    v = {name: version(name) for name in ("style.css", "essay.css", "essay.js", "theme.js")}
+    v = {name: version(name) for name in ("vendor/crunchy-plum/tokens.css", "style.css", "essay.css", "essay.js", "theme.js")}
 
     for i, essay in enumerate(essays):
         (site / "writing" / f'{essay["slug"]}.html').write_text(page(essay, i, essays, v))
