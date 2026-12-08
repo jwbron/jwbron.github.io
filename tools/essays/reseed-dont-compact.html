@@ -11,7 +11,7 @@
 
 <section class="chapter">
   <div class="story" data-story="reseed">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">Every long-running agent eventually fills its context window. What happens next is usually automatic. As the window nears full, the harness summarizes the conversation and carries on with the summary.</p>
       <p data-step="2">The trouble is what it forgets, and it's one of the most common runtime alignment failures there is. A summary keeps the gist and drops the specifics, and in structured work the specifics are what matters. Which version did I last review? Which objections are still open? What conditions did I attach to my approval? Those are the details a summarizer treats as noise, and losing them doesn't raise an error. The agent just keeps working, slightly wrong. Long before that point, a nearly full window has already started to dull the agent's judgment.</p>
       <p data-step="3">The usual answer is a bigger window. That only moves the cliff. The better answer is to decide up front what must never be lost, and to make keeping it a property of the system instead of something you hope survives a summary.</p>
@@ -19,12 +19,12 @@
     <div class="visual">
       <div class="win-row compact">
         <b class="lane-title">Compact when full</b>
-        <div class="win"><div class="win-fill"><i class="stripes"></i></div><span class="mark cliff">auto-summary</span></div>
+        <div class="win"><div class="win-fill"><i class="stripes"></i></div><span class="win-mark cliff">auto-summary</span></div>
         <div class="keep"><span class="lost">last version reviewed</span><span class="lost">open objections</span><span class="lost">conditions on approval</span><span class="gist">the gist</span></div>
       </div>
       <div class="win-row reseed">
         <b class="lane-title">Rebuild from a core</b>
-        <div class="win"><div class="win-core">core</div><div class="win-fill"></div><span class="mark thresh">rebuild</span><span class="mark cliff">auto-summary</span></div>
+        <div class="win"><div class="win-core">core</div><div class="win-fill"></div><span class="win-mark thresh">rebuild</span><span class="win-mark cliff">auto-summary</span></div>
         <div class="keep"><span>last version reviewed</span><span>open objections</span><span>conditions on approval</span></div>
       </div>
       <p class="small">Illustration.</p>

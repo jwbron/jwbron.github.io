@@ -15,8 +15,13 @@ html.essay-page {
 }
 
 .essay-page code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.9em;
+  padding: 0.05em 0.35em;
+  font-family: var(--font-mono);
+  font-feature-settings: var(--mono-features);
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xs);
 }
 
 /* a reading-progress line across the top, shown once the script is running */
@@ -43,8 +48,9 @@ html.motion .progress { display: block; }
   justify-content: center;
   gap: 1.3rem;
   padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(3rem, 6vw, 4.5rem);
-  border-bottom: var(--line);
-  overflow: clip;
+  border-bottom: var(--border-hairline);
+  /* the bleed shape: a large inked circle cropped by the hero's top-right corner */
+  --motif-bleed-r: clamp(120px, 15vw, 230px);
 
   &.tall { min-height: 82vh; }
   & > p,
@@ -57,8 +63,9 @@ html.motion .progress { display: block; }
   font-weight: 700;
   font-size: 0.75rem;
   letter-spacing: 0.02em;
+  color: var(--ink);
   background: var(--card);
-  border: var(--border-loud);
+  border: 1.5px solid var(--line-c);
   border-radius: var(--radius-pill);
 
   & a { text-decoration: none; }
@@ -71,7 +78,7 @@ html.motion .progress { display: block; }
   font-weight: 800;
   font-size: clamp(2.2rem, 5.2vw, 4.6rem);
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
 }
 
@@ -89,31 +96,11 @@ html.motion .progress { display: block; }
   color: var(--ink-2);
 }
 
-/* decorative shapes, never data */
-.deco {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border: var(--border-loud);
-
-  &.circle { border-radius: 50%; background: var(--coral); }
-  &.diamond { background: var(--butter); rotate: 45deg; }
-  &.tri { border: 0; background: var(--peri); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  &.ring {
-    background: none;
-    border: clamp(0.8rem, 1.4vw, 1.4rem) solid var(--cobalt);
-    border-left-color: transparent;
-    border-bottom-color: transparent;
-    border-radius: 50%;
-    rotate: -45deg;
-  }
-}
-
 /* ---------- chapters ---------- */
 
 .chapter {
   padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
-  border-bottom: var(--line);
+  border-bottom: var(--border-hairline);
 
   &:nth-of-type(even) { background: var(--bg-2); }
 
@@ -130,7 +117,7 @@ html.motion .progress { display: block; }
     font-weight: 800;
     font-size: clamp(1.6rem, 3.2vw, 2.6rem);
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   &:has(.story) > h2 { max-width: 92rem; }
@@ -143,25 +130,23 @@ html.motion .progress { display: block; }
   & .prose-only > p:last-child { margin-bottom: 0; }
 }
 
+/* A quiet card with one sweeping corner (crunchy-plum's corner sweep), the one accent in its view. */
 .pullquote {
   /* the same column as the prose, so it lines up with the text around it */
   max-width: 40rem;
   margin: 2.6rem auto !important;
+  padding: 1.4rem 1.6rem;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem) !important;
-  line-height: 1.2;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem) !important;
+  line-height: 1.25;
   letter-spacing: -0.02em;
-
-  &::before {
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 6px;
-    margin-bottom: 1rem;
-    background: var(--coral);
-  }
+  background: var(--card);
+  border: var(--border-quiet);
+  border-radius: var(--motif-crisp) var(--motif-sweep) var(--motif-crisp) var(--motif-crisp);
 }
+
+.chapter:nth-of-type(odd) .pullquote { background: var(--bg-2); }
 
 /* ---------- a story: prose beside a sticky figure ---------- */
 
@@ -172,12 +157,12 @@ html.motion .progress { display: block; }
   max-width: 92rem;
   margin: 0 auto;
 
-  & .prose { padding-bottom: 20vh; }
+  & .story-prose { padding-bottom: 20vh; }
 }
 
 @media (min-width: 901px) {
-  html.motion .story .prose p[data-step] { padding-block: 26vh; margin: 0; }
-  html.motion .story .prose p[data-step]:first-child { padding-top: 4vh; }
+  html.motion .story .story-prose p[data-step] { padding-block: 26vh; margin: 0; }
+  html.motion .story .story-prose p[data-step]:first-child { padding-top: 4vh; }
 }
 
 .story .visual {
@@ -190,8 +175,8 @@ html.motion .progress { display: block; }
   gap: 1rem;
   padding: 1.2rem 1.4rem;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 6px 36px 6px 6px;
+  border: var(--border-quiet);
+  border-radius: var(--radius);
   overflow: clip;
 
   & p { margin: 0; }
@@ -200,8 +185,9 @@ html.motion .progress { display: block; }
 @media (max-width: 900px) {
   .story { grid-template-columns: 1fr; gap: 1rem; }
   .story .visual { order: -1; position: static; height: auto; min-height: 0; }
-  .story .prose { padding-bottom: 0; }
-  .essay-hero .deco { display: none; }
+  .story .story-prose { padding-bottom: 0; }
+  /* on a narrow screen the title would run under the shape */
+  .essay-hero.bleed::after { display: none; }
   .title { max-width: 17ch; }
 }
 
@@ -209,12 +195,13 @@ html.motion .progress { display: block; }
 
 .small { font-size: 0.9rem !important; color: var(--ink-2); }
 
-.pill {
+.verdict {
   align-self: flex-start;
-  padding: 0.35rem 1rem;
+  padding: 0.3rem 1rem;
   font-weight: 700;
-  color: var(--band-fg);
-  background: var(--band-bg);
+  color: var(--on-accent);
+  background: var(--butter-fill);
+  border: 2px solid var(--line-c);
   border-radius: var(--radius-pill);
 }
 
@@ -222,12 +209,12 @@ html.motion .progress { display: block; }
   padding: 0.9rem 1.1rem;
   font-size: 0.95rem;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 4px;
+  border: var(--border-quiet);
+  border-radius: var(--radius-small);
 
   & p { font-size: 0.95rem; }
   & .who { margin-bottom: 0.3rem; font-weight: 800; font-size: 0.8rem; color: var(--ink-2); }
-  & details { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 2px dashed var(--ink-2); color: var(--ink-2); }
+  & details { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--line-muted); color: var(--ink-2); }
   & summary { font-weight: 700; cursor: pointer; }
 }
 
@@ -244,7 +231,7 @@ html.motion .progress { display: block; }
   position: relative;
   height: 1.3rem;
   background: var(--bg);
-  border: var(--border-loud);
+  border: 1.5px solid var(--line-c);
   border-radius: var(--radius-pill);
   overflow: hidden;
 
@@ -253,8 +240,8 @@ html.motion .progress { display: block; }
 }
 
 html.motion .meter-track .meter-next { display: block; }
-.meter-fill { height: 100%; width: 85%; background: var(--mint); }
-.lane-a .meter-fill { width: 18%; background: var(--coral); }
+.meter-fill { height: 100%; width: 85%; background: var(--mint-fill); }
+.lane-a .meter-fill { width: 18%; background: var(--coral-fill); }
 
 .inbox { display: none; flex-wrap: wrap; gap: 0.4rem; }
 html.motion .inbox { display: flex; overflow: hidden; }
@@ -266,8 +253,8 @@ html.motion .inbox { display: flex; overflow: hidden; }
   font-size: 0.95rem;
   font-weight: 700;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 4px 12px 4px 4px;
+  border: 1.5px solid var(--line-c);
+  border-radius: var(--radius-xs);
 }
 
 .bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
@@ -277,18 +264,18 @@ html.motion .inbox { display: flex; overflow: hidden; }
   gap: 0.4rem;
   align-content: start;
   padding: 0.7rem;
-  border: var(--border-loud);
-  border-radius: 6px;
+  border: var(--border-quiet);
+  border-radius: var(--radius-small);
 
-  & b { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+  & b { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
   & span { font-size: 0.85rem; color: var(--ink); }
-  &.now { color: var(--on-accent); background: var(--coral); }
-  &.later { color: var(--on-accent); background: var(--butter); }
+  &.now { color: var(--on-accent); background: var(--coral-fill); border: var(--border-loud); }
+  &.later { color: var(--on-accent); background: var(--butter-fill); border: var(--border-loud); }
   &.never { background: var(--card); border-style: dashed; }
 }
 
-.lane-row { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: var(--border-loud); border-radius: 6px; }
-.lane-title { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.lane-row { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: var(--border-quiet); border-radius: var(--radius-small); }
+.lane-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
 .lane-flow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .lane-flow i { font-style: normal; font-weight: 800; }
 .lane-b { background: color-mix(in srgb, var(--mint) 25%, transparent); }
@@ -299,12 +286,12 @@ html.motion .inbox { display: flex; overflow: hidden; }
 .node-box {
   padding: 0.7rem 0.9rem;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 6px;
+  border: var(--border-quiet);
+  border-radius: var(--radius-small);
 
-  & b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+  & b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
   & span { font-size: 0.75rem; color: var(--ink-2); }
-  &.intent { color: var(--on-accent); background: var(--butter); }
+  &.intent { color: var(--on-accent); background: var(--butter-fill); border: var(--border-loud); }
   &.intent span { color: var(--on-accent); }
 }
 
@@ -324,7 +311,7 @@ html.motion .inbox { display: flex; overflow: hidden; }
     font-style: normal;
     font-weight: 800;
     color: var(--on-accent);
-    background: var(--mint);
+    background: var(--mint-fill);
     border: var(--border-loud);
     border-radius: 50%;
   }
@@ -336,11 +323,11 @@ html.motion .inbox { display: flex; overflow: hidden; }
   gap: 0.5rem;
   align-items: center;
   padding: 1.7rem 0.7rem 0.7rem;
-  border: 3px dashed var(--cobalt);
+  border: 2.5px dashed var(--peri-text);
   border-radius: var(--radius);
 }
 
-.fence-tag { position: absolute; top: 0.35rem; left: 0.8rem; font-size: 0.8rem; font-weight: 800; color: var(--cobalt); }
+.fence-tag { position: absolute; top: 0.35rem; left: 0.8rem; font-size: 0.8rem; font-weight: 800; color: var(--peri-text); }
 
 /* five trial runs. Each shows what it looked like, then what actually happened. */
 .runs {
@@ -364,7 +351,7 @@ html.motion .inbox { display: flex; overflow: hidden; }
   }
 
   & > div > span { position: relative; grid-area: 1 / 1; }
-  & .ok { color: var(--on-accent); background: var(--mint); }
+  & .ok { color: var(--on-accent); background: var(--mint-fill); }
   & .skipped { background: var(--card); }
   & .hatch { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, var(--coral) 0 8px, var(--card) 8px 16px); }
   & .look { display: none; }
@@ -373,9 +360,9 @@ html.motion .inbox { display: flex; overflow: hidden; }
 }
 
 html.motion .runs .look { display: block; }
-html.motion .runs .skipped { color: var(--on-accent); background: var(--mint); }
+html.motion .runs .skipped { color: var(--on-accent); background: var(--mint-fill); }
 
-.grid-label { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem !important; }
+.grid-label { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem !important; }
 .grid-label .before { display: none; }
 html.motion .grid-label .before { display: inline; }
 html.motion .grid-label .after { display: none; }
@@ -385,10 +372,10 @@ html.motion .grid-label .after { display: none; }
   grid-template-columns: repeat(14, minmax(0, 1fr));
   gap: 0.6rem;
 
-  & i { aspect-ratio: 1; background: var(--mint); border: var(--border-loud); border-radius: 50%; }
+  & i { aspect-ratio: 1; background: var(--mint-fill); border: var(--border-loud); border-radius: 50%; }
 }
 
-html.motion .dots i { background: var(--coral); }
+html.motion .dots i { background: var(--coral-fill); }
 
 /* ---------- figures outside a story: centered in the text column ---------- */
 
@@ -404,7 +391,7 @@ html.motion .dots i { background: var(--coral); }
 
 .fig-label {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem !important;
   letter-spacing: -0.01em;
 }
@@ -425,12 +412,12 @@ html.motion .dots i { background: var(--coral); }
   font-size: 0.95rem;
   font-weight: 700;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 4px 12px 4px 4px;
+  border: 1.5px solid var(--line-c);
+  border-radius: var(--radius-xs);
 }
 
 /* reseed: a context window as a bar, compacted or rebuilt from a core */
-.win-row { display: grid; gap: 0.7rem; padding: 0.9rem 1rem; border: var(--border-loud); border-radius: 6px; }
+.win-row { display: grid; gap: 0.7rem; padding: 0.9rem 1rem; border: var(--border-quiet); border-radius: var(--radius-small); }
 .win-row.reseed { background: color-mix(in srgb, var(--mint) 25%, transparent); }
 
 .win {
@@ -440,10 +427,11 @@ html.motion .dots i { background: var(--coral); }
   margin-top: 1.3rem;
   background: var(--bg);
   border: var(--border-loud);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
+  overflow: clip;
 }
 
-.win-fill { flex: none; height: 100%; background: var(--peri); }
+.win-fill { flex: none; height: 100%; background: var(--peri-fill); }
 .win-row.compact .win-fill { width: 28%; }
 .win-row.reseed .win-fill { width: 14%; }
 .stripes { display: block; height: 100%; background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--card) 6px 12px); }
@@ -456,12 +444,12 @@ html.motion .dots i { background: var(--coral); }
   font-size: 0.75rem;
   font-weight: 800;
   color: var(--on-accent);
-  background: var(--butter);
+  background: var(--butter-fill);
   border-right: var(--border-loud);
 }
 
 /* a marker on the window: a label above a dashed line through the bar */
-.mark {
+.win-mark {
   position: absolute;
   top: -1.35rem;
   translate: -50% 0;
@@ -482,25 +470,25 @@ html.motion .dots i { background: var(--coral); }
   /* the label hangs to the left of its line, so it never runs off a narrow figure */
   &.cliff { left: 92%; translate: calc(-100% + 3px) 0; }
   &.cliff::after { left: auto; right: 0; }
-  &.thresh { left: 60%; color: var(--cobalt); }
-  &.thresh::after { border-color: var(--cobalt); }
+  &.thresh { left: 60%; color: var(--peri-text); }
+  &.thresh::after { border-color: var(--peri-text); }
 }
 /* on a phone the two labels need more room between them */
-@media (max-width: 900px) { .mark.thresh { left: 42%; } }
+@media (max-width: 900px) { .win-mark.thresh { left: 42%; } }
 
 .keep .lost { opacity: 0.35; text-decoration: line-through; }
-.keep .gist { color: var(--on-accent); background: var(--butter); }
+.keep .gist { color: var(--on-accent); background: var(--butter-fill); }
 
 /* teams: who reviews whom, as a drawing */
 .teamsmap { width: 100%; height: auto; max-height: 100%; }
 .teamsmap text { font-family: var(--font-body); font-size: 20px; font-weight: 700; fill: var(--ink); }
 .teamsmap .tm-node rect { fill: var(--card); stroke: var(--line-c); stroke-width: 2.5; }
-.teamsmap .tm-node.maker rect { fill: var(--butter); }
+.teamsmap .tm-node.maker rect { fill: var(--butter-fill); }
 .teamsmap .tm-node.maker text { fill: var(--on-accent); }
 .teamsmap .tm-all { stroke: var(--ink); stroke-width: 1.5; opacity: 0.08; }
-.teamsmap .tm-kept { stroke: var(--cobalt); stroke-width: 3.5; stroke-linecap: round; }
-.teamsmap .tm-obj line { stroke: var(--coral); stroke-width: 6; stroke-linecap: round; }
-.teamsmap .tm-obj rect { fill: var(--coral); stroke: var(--line-c); stroke-width: 2.5; }
+.teamsmap .tm-kept { stroke: var(--peri-text); stroke-width: 3.5; stroke-linecap: round; }
+.teamsmap .tm-obj line { stroke: var(--coral-text); stroke-width: 6; stroke-linecap: round; }
+.teamsmap .tm-obj rect { fill: var(--coral-fill); stroke: var(--line-c); stroke-width: 2.5; }
 .teamsmap .tm-obj text { fill: var(--on-accent); font-size: 17px; }
 .teamsmap .tm-count { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
 .teamsmap .tm-count-all { display: none; }
@@ -514,8 +502,8 @@ html.motion .teamsmap .tm-count-all { display: inline; }
 
 /* clock: the model running the loop, beside code running it */
 .orch { display: grid; gap: 0.6rem; }
-.orch-label { font-size: 0.8rem; font-weight: 800; color: var(--cobalt); }
-.orch-track { height: 0.5rem; background: var(--cobalt); border-radius: var(--radius-pill); }
+.orch-label { font-size: 0.8rem; font-weight: 800; color: var(--peri-text); }
+.orch-track { height: 0.6rem; background: var(--peri-fill); border: 1.5px solid var(--line-c); border-radius: var(--radius-pill); }
 .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 @media (max-width: 900px) { .events { grid-template-columns: 1fr; gap: 0.9rem; } }
 
@@ -526,8 +514,8 @@ html.motion .teamsmap .tm-count-all { display: inline; }
   align-content: start;
   padding: 0.6rem 0.7rem;
   background: var(--card);
-  border: var(--border-loud);
-  border-radius: 4px 14px 4px 4px;
+  border: var(--border-quiet);
+  border-radius: var(--radius-small);
 
   & .ev-name { font-weight: 800; font-size: 0.9rem; line-height: 1.25; }
   & .agent { font-size: 0.8rem; line-height: 1.3; color: var(--ink-2); }
@@ -545,13 +533,13 @@ html.motion .teamsmap .tm-count-all { display: inline; }
   font-weight: 800;
   font-size: 0.8rem;
   color: var(--on-accent);
-  background: var(--mint);
+  background: var(--mint-fill);
   border: var(--border-loud);
   border-radius: 50%;
 }
 
 .mem { font-size: 0.85rem !important; font-weight: 700; color: var(--ink-2); }
-.lane-flow .stall { color: var(--on-accent); background: var(--coral); }
+.lane-flow .stall { color: var(--on-accent); background: var(--coral-fill); }
 
 /* agreement: eight approvals, then what the checks found */
 /* on a phone the eight marks shrink to stay on one row */
@@ -569,14 +557,14 @@ html.motion .teamsmap .tm-count-all { display: inline; }
     font-style: normal;
     font-weight: 800;
     color: var(--on-accent);
-    background: var(--mint);
+    background: var(--mint-fill);
     border: var(--border-loud);
     border-radius: 50%;
   }
 }
 
 .found { margin-top: 0.6rem; }
-.found span { color: var(--on-accent); background: var(--coral); }
+.found span { color: var(--on-accent); background: var(--coral-fill); }
 
 /* rows of "this thing, and who it belongs to": the contract's fields, and a list of questions considered */
 .fields,
@@ -594,7 +582,7 @@ html.motion .teamsmap .tm-count-all { display: inline; }
     align-items: baseline;
     justify-content: space-between;
     padding-top: 0.45rem;
-    border-top: 2px dashed var(--ink-2);
+    border-top: 1px dashed var(--line-muted);
   }
 
   & span { font-weight: 700; }
@@ -605,28 +593,28 @@ html.motion .teamsmap .tm-count-all { display: inline; }
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--on-accent);
-    background: var(--butter);
+    background: var(--butter-fill);
     border: 2px solid var(--line-c);
     border-radius: var(--radius-pill);
   }
 
   & .own-locked { color: var(--ink); background: var(--bg-2); }
-  & .own-impl { background: var(--mint); }
-  & .own-rev { background: var(--peri); }
-  & .mine { background: var(--mint); }
+  & .own-impl { background: var(--mint-fill); }
+  & .own-rev { background: var(--peri-fill); }
+  & .mine { background: var(--mint-fill); }
 }
 
 .cons { overflow: hidden; }
 .cons-head { margin-top: 0.7rem !important; font-size: 0.9rem !important; color: var(--ink-2); }
-.cons .pill { display: inline-block; margin-top: 0.8rem !important; font-size: 0.9rem !important; }
+.cons .verdict { display: inline-block; margin-top: 0.8rem !important; font-size: 0.9rem !important; }
 
 /* boundaries: the gateway's actions, with merge simply not among them */
 .verbs > .slot { display: inline-grid; padding: 0; background: none; border: 0; }
-.slot > * { grid-area: 1 / 1; padding: 0.3rem 0.6rem; font-size: 0.95rem; font-weight: 700; border-radius: 4px 12px 4px 4px; }
-.verb-merge { display: none; color: var(--on-accent); background: var(--coral); border: var(--border-loud); }
+.slot > * { grid-area: 1 / 1; padding: 0.3rem 0.6rem; font-size: 0.95rem; font-weight: 700; border-radius: var(--radius-xs); }
+.verb-merge { display: none; color: var(--on-accent); background: var(--coral-fill); border: var(--border-loud); }
 .verb-merge em { font-weight: 400; }
 html.motion .verb-merge { display: block; }
-.verb-gone { color: var(--ink-2); border: 2.5px dashed var(--ink-2); }
+.verb-gone { color: var(--ink-2); border: 1.5px dashed var(--line-muted); }
 
 /* connectors: access granted a step at a time */
 .ladder { gap: 0.5rem; }
@@ -641,13 +629,13 @@ html.motion .verb-merge { display: block; }
   font-weight: 700;
   color: var(--on-accent);
   border: var(--border-loud);
-  border-radius: 4px 18px 4px 4px;
+  border-radius: var(--radius-small);
 
   & b { font-family: var(--font-display); font-weight: 800; }
-  &:nth-child(1) { --w: 46%; color: var(--ink); background: var(--card); border-style: dashed; }
-  &:nth-child(2) { --w: 64%; background: var(--mint); }
-  &:nth-child(3) { --w: 82%; background: var(--butter); }
-  &:nth-child(4) { --w: 100%; background: var(--coral); }
+  &:nth-child(1) { --w: 46%; color: var(--ink); background: var(--card); border: 1.5px dashed var(--line-muted); }
+  &:nth-child(2) { --w: 64%; background: var(--mint-fill); }
+  &:nth-child(3) { --w: 82%; background: var(--butter-fill); }
+  &:nth-child(4) { --w: 100%; background: var(--coral-fill); }
 }
 
 /* the first and last essays have one link, which keeps to its own side */
@@ -665,7 +653,7 @@ html.motion .verb-merge { display: block; }
 
   & .sm-row {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.7rem;
     align-items: stretch;
   }
 
@@ -684,16 +672,19 @@ html.motion .verb-merge { display: block; }
     align-content: start;
     padding: 0.8rem 0.9rem;
     text-decoration: none;
+    color: var(--ink);
     background: var(--card);
     border: var(--border-loud);
-    border-radius: 4px 18px 4px 4px;
-    transition: translate 0.15s ease, box-shadow 0.15s ease;
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow);
+    transition: translate var(--duration-hover) var(--ease-spring), box-shadow var(--duration-hover) var(--ease-spring);
   }
 
-  & .sm-node:hover { translate: -1.5px -1.5px; box-shadow: var(--shadow); }
-  & .sm-node.you { color: var(--on-accent); background: var(--butter); }
+  & .sm-node:hover { translate: -1.5px -1.5px; box-shadow: var(--shadow-hover); }
+  & .sm-node:active { translate: 2px 2px; box-shadow: var(--shadow-press); transition-duration: var(--duration-press); }
+  & .sm-node.you { color: var(--on-accent); background: var(--butter-fill); }
   & .sm-node.wide { background: color-mix(in srgb, var(--mint) 30%, var(--card)); border-style: dashed; }
-  & b { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  & b { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; }
   & span { font-size: 0.85rem; line-height: 1.35; color: var(--ink-2); }
   & .you span { color: var(--on-accent); }
 
@@ -725,15 +716,17 @@ html.motion .verb-merge { display: block; }
     gap: 0.3rem;
     padding: 1rem 1.2rem;
     text-decoration: none;
+    color: var(--ink);
     background: var(--card);
     border: var(--border-loud);
-    border-radius: 4px 22px 4px 4px;
+    border-radius: var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp);
     box-shadow: var(--shadow);
-    transition: translate 0.15s ease, box-shadow 0.15s ease;
+    transition: translate var(--duration-hover) var(--ease-spring), box-shadow var(--duration-hover) var(--ease-spring);
   }
 
   & a:hover { translate: -1.5px -1.5px; box-shadow: var(--shadow-hover); }
-  & .next { text-align: right; border-radius: 22px 4px 4px 4px; }
+  & a:active { translate: 2px 2px; box-shadow: var(--shadow-press); transition-duration: var(--duration-press); }
+  & .next { text-align: right; }
   & span { font-weight: 700; font-size: 0.8rem; color: var(--ink-2); }
-  & b { font-family: var(--font-display); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  & b { font-family: var(--font-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 }

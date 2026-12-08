@@ -19,31 +19,30 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="../vendor/crunchy-plum/tokens.css?v=b3bab43c">
-  <link rel="stylesheet" href="../style.css?v=38e87a74">
-  <link rel="stylesheet" href="../essay.css?v=e9c2a9e6">
-  <script src="../theme.js?v=a2d527c1"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/dist/bundle.css?v=1fc5e440">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/css/motifs.css?v=364a9d10">
+  <link rel="stylesheet" href="../style.css?v=9b5d17b9">
+  <link rel="stylesheet" href="../essay.css?v=905d54ce">
+  <script src="../theme.js?v=7be2ddca"></script>
 </head>
 <body>
   <a class="skip" href="#post">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
   <header class="masthead">
-    <a class="home" href="../" aria-label="James Wiesebron, home">
-      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mark-name">James Wiesebron</span>
+    <a class="brand" href="../" aria-label="James Wiesebron, home">
+      <svg class="mark" viewBox="0 0 64 24" aria-hidden="true"><circle class="mark-coral" cx="10" cy="12" r="7"/><polygon class="mark-butter" points="32,3.5 40.5,12 32,20.5 23.5,12"/><path class="mark-peri" d="M47 18.5 L54 5.5 L61 18.5 Z"/></svg>
+      <span class="brand-name">James Wiesebron</span>
     </a>
     <nav aria-label="Site">
-      <a href="../#writing">writing</a>
-      <a href="../#about">about</a>
-      <a href="../#contact">contact</a>
+      <a class="nav-link" href="../#writing">writing</a>
+      <a class="nav-link" href="../#about">about</a>
+      <a class="nav-link" href="../#contact">contact</a>
     </nav>
   </header>
 
-  <header class="essay-hero tall">
-    <span class="deco circle" style="top: 12%; right: 9vw; width: 9vw; aspect-ratio: 1"></span>
-    <span class="deco diamond" style="top: 62%; right: 20vw; width: 3.2vw; aspect-ratio: 1"></span>
-    <span class="deco ring" style="bottom: -7vw; right: 4vw; width: 13vw; aspect-ratio: 1"></span>
+  <header class="essay-hero bleed tall" data-tone="butter">
     <p class="kicker rise"><a href="intentional-agentic-work.html">Runtime alignment</a> · Attention</p>
     <h1 class="title rise">Attention is all you need (to protect)</h1>
     <p class="dek rise">Human attention is the scarcest resource in AI-assisted work. AI output can spend it or save it, and people can only choose where to spend it once they trust what the agent did.</p>
@@ -64,7 +63,7 @@
 <section class="chapter">
   <h2>Every output spends attention</h2>
   <div class="story" data-story="triage">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">A comment, a summary, a notification, a request for approval. Each one asks a person to read, decide and maybe act, and each one costs something even when it's right.</p>
       <p data-step="2">The fix is attention triage. For every output, decide whether it needs a person now, later, or never, and route it there. In the reviewer, blocking findings always post. Other findings are ranked, only a few post inline, and the rest go into a collapsed section. Nitpicks never post inline.</p>
       <p data-step="3">Whatever does reach a person should be short. Each comment became two layers: a sentence or two written for a person, with the model's full reasoning collapsed underneath for any agent that picks up the work. The first fixes shipped within about a day and the rest over the next few weeks.</p>
@@ -100,7 +99,7 @@
 <section class="chapter">
   <h2>Supervision is the hidden cost</h2>
   <div class="story" data-story="lanes">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">The other way AI spends attention is quieter. If you can't tell whether an agent stayed within what you asked, you check everything it did. At that point delegation saves you nothing, because you've traded doing the work for re-reading it.</p>
       <p data-step="2">What changes that is evidence you can check quickly. The work arrives with what was done, how it was validated, anything that departs from what was agreed, and what's still uncertain. Decisions that belong to you arrive as decisions, with the options, a recommendation and the evidence, while everything else the agent is allowed to do keeps moving. Your attention goes to judgment instead of reconstruction.</p>
       <p data-step="3">In my research systems, an agent that wants to report there's nothing for a person to decide has to list the questions it considered and say why each one isn't theirs. That list is what gets confirmed, so the person checks specific reasoning instead of waving through a paragraph. <a href="nothing-to-decide-is-a-claim.html">"Nothing to decide" is a claim</a> goes into how that works.</p>
@@ -124,7 +123,7 @@
 <section class="chapter">
   <h2>Trust has to be earned while the agent runs</h2>
   <div class="story" data-story="chain">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">Trust that actually saves attention can't come from a good prompt or a good model alone. It comes from structure around the model, checked while the work happens. Start with intent written down somewhere the agent can't rewrite.</p>
       <p data-step="2">Then check each handoff against it: the plan against the original request, the implementation against the plan with no unexpected additions, and the docs against the implementation. Agents wrote the reviewer's code, checks like these ran at every handoff, and I read the sensitive parts myself.</p>
       <p data-step="3">Enforce limits outside the prompt. The reviewer's agents held no credentials. They read what the pipeline gave them and wrote results back, and the pipeline did the posting. Opening a PR, merging it and rolling it out are separate permissions, and handing work to another agent shouldn't widen them. <a href="stop-telling-agents.html">Stop telling agents what not to do</a> has more on this.</p>
@@ -157,7 +156,7 @@
 <section class="chapter">
   <h2>Check the checkers</h2>
   <div class="story" data-story="checker">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">Trust in the measurements matters as much as trust in the agent. In one of the reviewer's evals, a case looked flaky, so I read all 28 runs.</p>
       <p data-step="2">The reviewer had found the defect every time. The scorer only accepted one source location. Fixing the scorer changed the numbers without changing the reviewer. A broken scorer looks just like a weak model, and an evaluator you just changed can't be the only evidence that its change helped.</p>
       <p data-step="3">Monitors need the same treatment. One of the first monitors in my research systems ran a model over everything it saw and produced a stream of false alarms that people learned to ignore. Once people learn to ignore a monitor, they ignore the real alarm too. The fix is a labeled test set for the monitor itself: normal runs that must stay silent, and known failures that must raise the right alert.</p>
@@ -168,7 +167,7 @@
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <p class="pill scorer">The scorer was wrong, not the reviewer</p>
+      <p class="verdict scorer">The scorer was wrong, not the reviewer</p>
     </div>
   </div>
 </section>
@@ -199,6 +198,6 @@
 
   <script src="../vendor/gsap.min.js" defer></script>
   <script src="../vendor/ScrollTrigger.min.js" defer></script>
-  <script src="../essay.js?v=7502a7b5" defer></script>
+  <script src="../essay.js?v=6be1fb50" defer></script>
 </body>
 </html>

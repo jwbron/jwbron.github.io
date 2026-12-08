@@ -19,31 +19,30 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="../vendor/crunchy-plum/tokens.css?v=b3bab43c">
-  <link rel="stylesheet" href="../style.css?v=38e87a74">
-  <link rel="stylesheet" href="../essay.css?v=e9c2a9e6">
-  <script src="../theme.js?v=a2d527c1"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/dist/bundle.css?v=1fc5e440">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/css/motifs.css?v=364a9d10">
+  <link rel="stylesheet" href="../style.css?v=9b5d17b9">
+  <link rel="stylesheet" href="../essay.css?v=905d54ce">
+  <script src="../theme.js?v=7be2ddca"></script>
 </head>
 <body>
   <a class="skip" href="#post">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
   <header class="masthead">
-    <a class="home" href="../" aria-label="James Wiesebron, home">
-      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mark-name">James Wiesebron</span>
+    <a class="brand" href="../" aria-label="James Wiesebron, home">
+      <svg class="mark" viewBox="0 0 64 24" aria-hidden="true"><circle class="mark-coral" cx="10" cy="12" r="7"/><polygon class="mark-butter" points="32,3.5 40.5,12 32,20.5 23.5,12"/><path class="mark-peri" d="M47 18.5 L54 5.5 L61 18.5 Z"/></svg>
+      <span class="brand-name">James Wiesebron</span>
     </a>
     <nav aria-label="Site">
-      <a href="../#writing">writing</a>
-      <a href="../#about">about</a>
-      <a href="../#contact">contact</a>
+      <a class="nav-link" href="../#writing">writing</a>
+      <a class="nav-link" href="../#about">about</a>
+      <a class="nav-link" href="../#contact">contact</a>
     </nav>
   </header>
 
-  <header class="essay-hero">
-    <span class="deco ring" style="top: 10%; right: 5vw; width: 13vw; aspect-ratio: 1"></span>
-    <span class="deco tri" style="top: 58%; right: 21vw; width: 4vw; aspect-ratio: 1"></span>
-    <span class="deco circle" style="bottom: 10%; right: 7vw; width: 7vw; aspect-ratio: 1"></span>
+  <header class="essay-hero bleed" data-tone="butter">
     <p class="kicker rise"><a href="intentional-agentic-work.html">Runtime alignment</a> · Coordination</p>
     <h1 class="title rise">Teams, not swarms</h1>
     <p class="dek rise">A group of agents in a shared chat is a swarm. A team needs a protocol.</p>
@@ -62,7 +61,7 @@
 <section class="chapter">
   <h2>Decide who reviews whom</h2>
   <div class="story" data-story="teams">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">In a well-run agent team, agents have roles. Producers make things, like the code, the tests and the docs. Reviewers judge them, and each reviewer has a specific lens: correctness, overall design, security, concurrency, or whether the work actually meets the plan. Producers don't approve reviews of their own work. When a reviewer objects, the producer responds by fixing the work and proposing it again, never by arguing until the reviewer gives up.</p>
       <p data-step="2">The review relationships are chosen on purpose. For a typical implementation phase that's around a dozen review relationships instead of the fifty-plus you'd get if all of them reviewed each other. Every relationship that exists is one that's worth having.</p>
       <p data-step="3">Some roles do double duty. The tester both writes tests and actively tries to break the implementation, and when it finds a bug, it reports it as a failing test. An objection that comes with a failing test is hard to argue with.</p>
@@ -127,6 +126,6 @@
 
   <script src="../vendor/gsap.min.js" defer></script>
   <script src="../vendor/ScrollTrigger.min.js" defer></script>
-  <script src="../essay.js?v=7502a7b5" defer></script>
+  <script src="../essay.js?v=6be1fb50" defer></script>
 </body>
 </html>

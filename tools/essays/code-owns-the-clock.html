@@ -27,7 +27,7 @@
 <section class="chapter">
   <h2>Turn it inside out</h2>
   <div class="story" data-story="clock">
-    <div class="prose">
+    <div class="story-prose">
       <p data-step="1">The fix is to stop asking the model to run the loop at all. Instead, a plain, deterministic orchestrator owns sequencing. It reads the current state of the work, works out what should happen next for each role, and waits when nothing needs doing. When something does, like a proposal to review or an objection to answer, it starts a fresh agent for that one event. The agent does its job, records its judgment and exits.</p>
       <p data-step="2">A role is finished when the orchestrator records that it's finished. The orchestrator schedules the next step itself, so it works the same way whichever model is running.</p>
       <p data-step="3">Before acting, each agent checks once more that its event is still current, so if someone else already handled it, it skips. At most one agent runs per event. And continuity doesn't come from a long-running session. It comes from a short memory file for each role plus the protected core described in <a href="reseed-dont-compact.html">Reseed, don't compact</a>, so a brand-new agent can pick up a review cycle where the last one left off.</p>

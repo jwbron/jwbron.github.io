@@ -1,68 +1,38 @@
 /* Personal site.
-   Design tokens (palette, type, borders, shadows, radii) come from crunchy-plum:
-   vendor/crunchy-plum/tokens.css, loaded before this file. Only site-specific values are set here. */
+   The design language is crunchy-plum, vendored in vendor/crunchy-plum and loaded before this file:
+   dist/bundle.css (tokens, base, components, motion) and css/motifs.css (the opt-in accents).
+   Its rules live in that repo's PRINCIPLES.md. The short version this file follows:
+   - Loud (2.5px ink, hard shadow) only on things you press and one focal card per view.
+   - Quiet (1.5px muted, no shadow) on things you read. Hairline on section rules.
+   - No pastel fill without an ink edge. Accent text uses the --<accent>-text tokens.
+   - At most one Level 2 accent per view, and one Level 3 provocation per page.
+   This file only lays the page out and sets type sizes. */
 
 :root {
   --gutter: clamp(1rem, 4vw, 3.5rem);
-
-  /* the one inverted panel: lilac on dark, deep plum on light */
-  --band-bg: #b8a1e0;
-  --band-fg: #261d38;
-  --band-accent: #261d38;
-}
-
-/* Light follows the system unless the visitor picked dark, the same rule tokens.css uses. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --band-bg: #2f2546;
-    --band-fg: #efe7d2;
-    --band-accent: #f2d58c;
-  }
-}
-
-:root[data-theme="light"] {
-  --band-bg: #2f2546;
-  --band-fg: #efe7d2;
-  --band-accent: #f2d58c;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
   overflow-x: clip;
-  color: var(--ink);
-  background: var(--bg);
-  font-family: var(--font-body);
-  font-size: 1.075rem;
   line-height: 1.6;
 }
 
-a {
+/* Text links: crunchy-plum's expressive link (ink text, cobalt underline, coral on hover). */
+a:not(.btn, .nav-link, .brand, .skip) {
   color: inherit;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 3px;
   text-decoration-color: var(--cobalt);
-  transition: text-underline-offset 0.2s ease, text-decoration-color 0.2s ease;
+  transition: text-underline-offset var(--duration-hover) var(--ease-spring), text-decoration-color var(--duration-hover) ease;
 
   &:hover {
-    text-underline-offset: 0.34em;
+    text-underline-offset: 6px;
     text-decoration-color: var(--coral-text);
   }
-}
-
-:focus-visible {
-  outline: 3px solid var(--cobalt);
-  outline-offset: 4px;
 }
 
 h1,
@@ -78,111 +48,60 @@ p {
 .skip {
   position: absolute;
   left: 1rem;
-  top: -3rem;
+  top: -4rem;
   z-index: 20;
   padding: 0.5rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
   color: var(--on-accent);
-  background: var(--butter);
-  border: 2.5px solid var(--on-accent);
+  background: var(--butter-fill);
+  border: var(--border-loud);
+  border-radius: var(--radius-small);
 
   &:focus {
     top: 1rem;
   }
 }
 
-/* ---------- masthead ---------- */
+/* ---------- masthead: the brand mark, quiet nav links, the theme toggle ---------- */
 
 .masthead {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 0.4rem 2rem;
   align-items: center;
   justify-content: space-between;
-  padding: 1.4rem var(--gutter) 0;
-}
+  padding: 1rem var(--gutter) 0;
 
-.home {
-  text-decoration: none;
-  display: inline-flex;
-  flex-wrap: wrap;
-  max-width: 100%;
-  min-width: 0;
-  gap: 0.3rem;
-  align-items: center;
-  padding: 0.3rem;
+  & nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
 
-  &:hover .dot,
-  &:focus-visible .dot {
-    rotate: 20deg;
+  & .theme-toggle {
+    margin-left: 10px;
   }
 }
 
 /* the homepage hero already carries the name */
-.on-home .mark-name {
+.on-home .brand-name {
   display: none;
 }
 
-.mark-name {
-  margin-left: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  overflow-wrap: anywhere;
+/* theme.js follows the system without setting data-theme, so the disc turns on the button's own state */
+.theme-toggle[aria-pressed="false"] .half-disc {
+  transform: rotate(180deg);
 }
 
-.dot {
-  width: 1.05rem;
-  height: 1.05rem;
-  border: 2px solid var(--line-c);
-  transition: rotate 0.3s ease;
-
-  &.d1 { background: var(--coral); border-radius: 50%; }
-  &.d2 { background: var(--butter); rotate: 45deg; scale: 0.85; }
-  &.d3 { background: var(--peri); clip-path: polygon(50% 0, 100% 100%, 0 100%); border: 0; }
-}
-
-.masthead nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 1.6rem;
-  font-weight: 600;
-
-  & a {
-    text-decoration: none;
-    background: linear-gradient(var(--cobalt), var(--cobalt)) 0 100% / 0 3px no-repeat;
-    transition: background-size 0.25s ease;
-
-    &:hover {
-      background-size: 100% 3px;
-    }
-  }
-}
-
-/* the light/dark switch theme.js adds to the end of the nav: a half-filled disc that turns over */
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 0;
-  color: var(--ink);
-  background: var(--card);
-  border: var(--border-loud);
-  border-radius: 50%;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-
-  & svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    transition: rotate 0.4s ease;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .theme-toggle[aria-pressed="true"]:hover .half-disc {
+    transform: rotate(22deg);
   }
 
-  &[aria-pressed="true"] svg {
-    rotate: 180deg;
+  .theme-toggle[aria-pressed="false"]:hover .half-disc {
+    transform: rotate(202deg);
   }
 }
 
@@ -197,7 +116,7 @@ p {
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(4rem, 9vw, 7rem);
-  border-bottom: var(--line);
+  border-bottom: var(--border-hairline);
 }
 
 .hero-art {
@@ -238,28 +157,21 @@ p {
   pointer-events: auto;
 }
 
-/* a half ring capping the top of the name */
-.arc {
-  top: clamp(0.5rem, 2vw, 1.5rem);
-  left: calc(var(--gutter) - 1.2rem);
-  width: clamp(9rem, 13vw, 13rem);
-  aspect-ratio: 1;
-  border: clamp(1.1rem, 1.8vw, 1.8rem) solid var(--cobalt);
-  border-left-color: transparent;
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  rotate: -45deg;
-}
-
-/* a disc that crosses the hero's bottom edge into the next section */
+/* The page's one provocation: an inked coral disc that crosses the hero's bottom edge. */
 .half {
   right: clamp(2rem, 12vw, 11rem);
   bottom: calc(clamp(5rem, 9vw, 7.5rem) / -2);
   width: clamp(5rem, 9vw, 7.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--coral);
+  background: var(--coral-fill);
   border: var(--border-loud);
+}
+
+@media (prefers-contrast: more) {
+  .half {
+    display: none;
+  }
 }
 
 .spine {
@@ -270,7 +182,7 @@ p {
   font-weight: 800;
   font-size: clamp(3rem, min(6.4vw, 9.5vh), 6.4rem);
   line-height: 0.86;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 
   & span {
@@ -287,15 +199,27 @@ p {
   max-width: 44rem;
 }
 
-.where-am-i {
-  display: inline-block;
+.statement {
   margin: 0 0 1.4rem;
-  padding: 0.2rem 0.8rem;
-  font-weight: 600;
-  font-size: 0.92rem;
-  background: var(--card);
-  border: var(--border-loud);
-  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(min(1.9rem, 8vw), 4.2vw, 3.5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  letter-spacing: -0.02em;
+
+  /* the highlighter's felt-tip padding, a touch tighter at display size */
+  & .highlight {
+    padding: 0 0.15em;
+  }
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-2);
 }
 
 .ra-note {
@@ -305,55 +229,11 @@ p {
   color: var(--ink-2);
 }
 
-.statement {
-  margin: 0 0 1.4rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(min(1.9rem, 8vw), 4.2vw, 3.5rem);
-  line-height: 1.08;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  letter-spacing: -0.035em;
-
-  & mark {
-    color: var(--on-accent);
-    padding: 0 0.15em;
-    background: var(--butter);
-    border-radius: 0.2em 0.6em 0.2em 0.6em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
-  & .m2 { background: var(--mint); }
-}
-
-
-.lede {
-  max-width: 38rem;
-  margin: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  color: var(--ink-2);
-}
-
 .go {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem 2rem;
+  gap: 0.8rem;
   margin: 2rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-
-  & a {
-    text-decoration: none;
-    border-bottom: 4px solid var(--cobalt);
-    padding-bottom: 0.15rem;
-    transition: border-color 0.2s ease, padding 0.2s ease;
-
-    &:hover {
-      border-color: var(--coral);
-      padding-bottom: 0.35rem;
-    }
-  }
 }
 
 /* ---------- headings ---------- */
@@ -365,17 +245,68 @@ p {
   font-size: clamp(min(1.9rem, 8vw), 4.4vw, 3.3rem);
   line-height: 1;
   overflow-wrap: break-word;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
-/* ---------- services: an asymmetric arrangement of panels ---------- */
+/* ---------- writing: the geometric list, laid out in two columns ---------- */
+
+.writing {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 6.5rem) var(--gutter) clamp(3.5rem, 8vw, 5rem);
+}
+
+.series-intro {
+  max-width: 40rem;
+  margin: -1rem 0 1.8rem;
+  color: var(--ink-2);
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.8rem 3rem;
+  margin: 0;
+
+  & > li {
+    padding-left: 2rem;
+  }
+
+  /* the marker sits on the title's first line */
+  & > li::before {
+    top: 0.5rem;
+  }
+
+  & a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  & p {
+    margin: 0.35rem 0 0;
+    color: var(--ink-2);
+  }
+
+  & time {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+}
+
+/* ---------- services: quiet reading cards, one loud focal card ---------- */
 
 .services {
   position: relative;
   z-index: 1;
   padding: clamp(4.5rem, 9vw, 6.5rem) var(--gutter) clamp(3.5rem, 8vw, 5.5rem);
   background: var(--bg-2);
-  border-block: var(--line);
+  border-block: var(--border-hairline);
 }
 
 .services .heading,
@@ -391,16 +322,14 @@ p {
 }
 
 .panel {
-  position: relative;
-  padding: 1.6rem 1.7rem 1.7rem;
-  border: var(--border-loud);
+  padding: 1.5rem 1.6rem 1.6rem;
 
   & h3 {
     margin: 0 0 0.6rem;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-    line-height: 1.15;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+    line-height: 1.2;
     letter-spacing: -0.02em;
   }
 
@@ -413,85 +342,24 @@ p {
   }
 }
 
-/* a bold striped edge */
+/* the focal card, and the view's one accent: the striped edge */
 .guard {
   grid-column: span 4;
-  padding-left: calc(1.7rem + 1.6rem);
-  background:
-    repeating-linear-gradient(-45deg, var(--coral) 0 9px, var(--line-c) 9px 13px) 0 0 / 1.6rem 100% no-repeat,
-    var(--card);
-  border-radius: 4px 40px 4px 4px;
+  padding-left: calc(1.6rem + 12px);
 }
 
-/* a checkerboard tab hanging off the corner */
-.evals {
-  grid-column: span 2;
-  color: var(--on-accent);
-  background: var(--mint);
-  border-color: var(--on-accent);
-  border-radius: 4px;
+.evals { grid-column: span 2; }
+.review { grid-column: span 2; grid-row: span 2; }
+.training { grid-column: span 4; }
+.delivery { grid-column: span 4; }
 
-  &::after {
-    content: "";
-    position: absolute;
-    top: -1.1rem;
-    right: 1.2rem;
-    width: 3.4rem;
-    height: 2.2rem;
-    background: repeating-conic-gradient(var(--on-accent) 0 25%, #fcf9ff 0 50%) 0 0 / 1.1rem 1.1rem;
-    border: 2.5px solid var(--on-accent);
-    rotate: 6deg;
-  }
-}
-
-.review {
-  grid-column: span 2;
-  grid-row: span 2;
-  color: var(--band-fg);
-  background: var(--band-bg);
-  border-radius: 40px 4px 4px 4px;
-
-  & h3 {
-    color: var(--band-accent);
-  }
-}
-
-.training {
-  grid-column: span 4;
-  color: var(--on-accent);
-  background: var(--sakura);
-  border-color: var(--on-accent);
-  border-radius: 40px 4px 40px 4px;
-}
-
-/* one patch of dots, kept clear of the lettering */
-.delivery {
-  grid-column: span 4;
-  padding-right: clamp(7rem, 16vw, 12rem);
-  color: var(--on-accent);
-  background: var(--butter);
-  border-color: var(--on-accent);
-  border-radius: 4px 4px 40px 4px;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 1.4rem;
-    right: 1.4rem;
-    bottom: 1.4rem;
-    width: clamp(4.5rem, 11vw, 8.5rem);
-    background: radial-gradient(circle, var(--on-accent) 0 3.5px, transparent 4px) 0 0 / 18px 18px;
-    opacity: 0.85;
-  }
-}
-
-/* ---------- working with me: open text and a postage stamp ---------- */
+/* ---------- working with me: open text and a tilted stamp ---------- */
 
 .approach {
   max-width: 64rem;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5rem) var(--gutter);
-  font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
 }
 
 .approach-head {
@@ -506,56 +374,31 @@ p {
   }
 }
 
+/* a small loud tile with a drawing in it; its tilt is this view's one accent */
 .stamp {
-  --perf: 6px;
   flex: none;
-  display: grid;
-  gap: 0.5rem;
-  width: clamp(6.5rem, 14vw, 11rem);
-  padding: 0.9rem;
-  color: var(--on-accent);
-  background: #fcf9ff;
-  rotate: 4deg;
-  mask:
-    radial-gradient(circle at center, transparent calc(var(--perf) - 0.5px), #000 var(--perf)) 50% 0 / calc(var(--perf) * 2.6) calc(var(--perf) * 2) round repeat-x,
-    linear-gradient(#000, #000) center / calc(100% - var(--perf) * 2) calc(100% - var(--perf) * 2) no-repeat;
+  width: clamp(5.5rem, 12vw, 9rem);
+  padding: 0.5rem;
 }
 
 .stamp-art {
-  position: relative;
-  aspect-ratio: 0.9;
-  overflow: hidden;
-  background: var(--peri);
+  display: block;
+  width: 100%;
+  height: auto;
 
-  & > * {
-    position: absolute;
+  & * {
+    stroke: var(--line-c);
+    stroke-width: 2;
+    stroke-linejoin: round;
   }
-}
 
-.s-sun {
-  top: 14%;
-  right: 16%;
-  width: 30%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--butter);
-}
-
-.s-peak {
-  bottom: 24%;
-  aspect-ratio: 1.3;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-
-  &.p1 { left: -8%; width: 72%; background: var(--violet); }
-  &.p2 { left: 34%; width: 80%; background: var(--mint); }
-}
-
-.s-lake {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 25%;
-  background: repeating-linear-gradient(var(--sakura) 0 6px, var(--coral) 6px 9px);
+  & .s-sky { fill: var(--peri-fill); }
+  & .s-sun { fill: var(--butter-fill); }
+  & .s-far { fill: var(--violet-fill); }
+  & .s-near { fill: var(--mint-fill); }
+  & .s-lake { fill: var(--sakura-fill); }
+  & .s-frame,
+  & .s-wave { fill: none; }
 }
 
 .steps {
@@ -571,178 +414,69 @@ p {
     padding-left: 3.2rem;
   }
 
+  /* a neutral numbered chip: crisp ink, no fill, no shadow */
   & li::before {
     content: counter(step);
     position: absolute;
     left: 0;
-    top: 0.1rem;
+    top: 0;
     display: grid;
     place-items: center;
-    width: 2.2rem;
+    width: 2.1rem;
     aspect-ratio: 1;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 0.95rem;
-    color: var(--on-accent);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--line-c);
     border-radius: 50%;
-    background: var(--coral);
   }
-
-  & li:nth-child(2)::before { background: var(--butter); border-radius: 4px; rotate: 8deg; }
-  & li:nth-child(3)::before { background: var(--mint); border-radius: 50% 50% 4px 4px; }
-  & li:nth-child(4)::before { background: var(--sakura); border-radius: 4px 50% 4px 50%; }
 }
 
-/* ---------- contact: a ticket ---------- */
+/* ---------- contact: the perforated ticket ---------- */
 
 .contact {
   padding: 0 var(--gutter) clamp(3rem, 8vw, 5rem);
-  filter: drop-shadow(8px 8px 0 var(--peri));
 }
 
 .ticket {
-  --notch: 1.2rem;
-  display: grid;
-  grid-template-columns: 1fr auto;
   max-width: 64rem;
   margin: 0 auto;
-  color: var(--on-accent);
-  background: var(--butter);
-  mask:
-    radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
 }
 
 .ticket-main {
-  padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.8rem, 5vw, 3.4rem);
+  padding: clamp(1.4rem, 4vw, 2.4rem) clamp(1.4rem, 4vw, 2.6rem);
 
   & h2 {
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.4rem;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(min(2.2rem, 10vw), 6vw, 4.2rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
   & p {
     max-width: 36rem;
     margin: 0;
-    font-size: 1.08rem;
   }
-}
-
-.ticket :focus-visible {
-  outline-color: var(--on-accent);
 }
 
 .ticket-stub {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.9rem;
+  align-items: flex-start;
   margin: 0;
-  padding: 2rem clamp(1.8rem, 4vw, 3rem);
+  padding: 1.4rem clamp(1.4rem, 3vw, 2.2rem);
   list-style: none;
-  border-left: 3px dashed var(--on-accent);
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
 
   & a {
-    text-decoration-color: var(--on-accent);
-    text-decoration-thickness: 3px;
+    text-decoration-color: currentColor;
     overflow-wrap: anywhere;
   }
-}
 
-/* ---------- writing ---------- */
-
-.writing {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: clamp(4.5rem, 9vw, 6.5rem) var(--gutter) clamp(3.5rem, 8vw, 5rem);
-}
-
-.series-intro {
-  max-width: 40rem;
-  margin: -1rem 0 1.8rem;
-  color: var(--ink-2);
-}
-
-.soon {
-  display: inline-block;
-  margin-left: 0.3rem;
-  padding: 0 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--on-accent);
-  background: var(--butter);
-  border-radius: var(--radius-pill);
-  vertical-align: 0.1em;
-}
-
-.posts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-  gap: 1.8rem 3rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  & li {
-    position: relative;
-    padding-left: 2.6rem;
-  }
-
-  & li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.35rem;
-    width: 1.4rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--coral);
-    border: var(--border-loud);
-  }
-
-  /* four markers, used in turn down the list */
-  & li:nth-child(4n + 2)::before {
-    border-radius: 3px;
-    rotate: 12deg;
-    background: var(--mint);
-  }
-
-  & li:nth-child(4n + 3)::before {
-    background: var(--butter);
-    border-radius: 50% 50% 3px 3px;
-  }
-
-  & li:nth-child(4n)::before {
-    background: var(--peri);
-    border-radius: 3px 50% 3px 50%;
-  }
-
-  & a {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-decoration-thickness: 3px;
-  }
-
-  & p {
-    margin: 0.35rem 0 0;
-    color: var(--ink-2);
-  }
-
-  & time {
-    display: block;
-    margin-top: 0.3rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink-2);
+  & a:hover {
+    text-decoration-color: currentColor;
   }
 }
 
@@ -760,7 +494,6 @@ p {
     margin: 0.4rem 0;
   }
 }
-
 
 /* ---------- small screens: horizontal labels and a clear reading order ---------- */
 
@@ -801,22 +534,15 @@ p {
     rotate: 0deg;
     font-size: min(11.5vw, 5rem);
   }
-
-  /* beside a horizontal name the arc only reads as a clipped corner */
-  .arc {
-    display: none;
-  }
-
 }
 
 @media (max-width: 40rem) {
-  /* tighter, so the mark and the links share one row on a phone */
   .masthead {
-    gap: 0.6rem 1rem;
+    gap: 0.4rem 1rem;
   }
 
-  .masthead nav {
-    gap: 0.2rem 1.1rem;
+  .masthead .nav-link {
+    padding: 0 8px;
   }
 
   .panels {
@@ -832,49 +558,9 @@ p {
     grid-row: auto;
   }
 
-  .delivery {
-    padding-right: 1.7rem;
-    padding-bottom: 5rem;
-
-    &::after {
-      top: auto;
-      left: 1.4rem;
-      right: auto;
-      bottom: 1.2rem;
-      width: 7rem;
-      height: 2.6rem;
-    }
-  }
-
   .stamp {
-    width: 5.5rem;
-    padding: 0.55rem;
-  }
-
-  .ticket {
-    grid-template-columns: 1fr;
-    mask: none;
-    border-radius: 6px;
-  }
-
-  .ticket-stub {
-    position: relative;
-    border-left: 0;
-    border-top: 3px dashed var(--on-accent);
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      top: -0.85rem;
-      width: 1.6rem;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--bg);
-    }
-
-    &::before { left: -0.8rem; }
-    &::after { right: -0.8rem; }
+    width: 4.75rem;
+    padding: 0.35rem;
   }
 }
 

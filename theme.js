@@ -50,7 +50,7 @@
     b.type = "button";
     b.className = "theme-toggle";
     b.setAttribute("aria-label", "Dark mode");
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';
+    b.innerHTML = '<span class="half-disc" aria-hidden="true"></span>';
     const sync = () => b.setAttribute("aria-pressed", String(dark()));
     sync();
     b.addEventListener("click", () => choose(dark() ? "light" : "dark"));

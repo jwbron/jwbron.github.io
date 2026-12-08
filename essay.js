@@ -97,7 +97,7 @@
       step(story, 1, (tl) => tl.fromTo(intent, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, ease: "back.out(2)", immediateRender: false }));
       step(story, 2, (tl) => tl.fromTo(rest, { x: -20, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08, immediateRender: false }));
       step(story, 3, (tl) => {
-        tl.to(q(".fence-box"), { borderColor: css("--cobalt"), duration: 0.4 });
+        tl.to(q(".fence-box"), { borderColor: css("--peri-text"), duration: 0.4 });
         tl.to(q(".fence-tag"), { opacity: 1, duration: 0.3 }, 0.1);
       });
       step(story, 4, (tl) => {
@@ -194,7 +194,7 @@
     decide(tl, q) {
       tl.from(q(".cons"), { height: 0, opacity: 0, duration: 0.5 });
       tl.from(q(".considered li"), { y: 14, opacity: 0, stagger: 0.12, duration: 0.3 }, 0.2);
-      tl.from(q(".cons .pill"), { scale: 0.8, opacity: 0, duration: 0.25 });
+      tl.from(q(".cons .verdict"), { scale: 0.8, opacity: 0, duration: 0.25 });
     },
     door(tl, q) {
       tl.to(q(".verb-merge"), { opacity: 0, scale: 0.6, duration: 0.4 }, 0.15);
@@ -213,12 +213,6 @@
 
   gsap.utils.toArray(".rise").forEach((el) => {
     gsap.from(el, { y: 50, opacity: 0, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%", end: "top 70%", scrub: 0.6 } });
-  });
-
-  gsap.utils.toArray(".deco").forEach((el) => {
-    const tilt = el.classList.contains("diamond") ? 45 : el.classList.contains("ring") ? -45 : 0;
-    gsap.set(el, { rotate: 0 });
-    gsap.fromTo(el, { yPercent: 0, rotation: tilt }, { yPercent: -60, rotation: tilt + 20, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom top", scrub: true } });
   });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

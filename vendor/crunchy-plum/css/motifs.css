@@ -1,0 +1,666 @@
+/* crunchy-plum optional asymmetry motifs. Opt-in layer after cp.motion.
+   Level 2 (Accent, one per view): corner sweeps, tilt, sticker, squiggle, highlights, list markers, stripes, dots, ticket.
+   Level 3 (Provocation, one per page, editorial and landing surfaces only): stacked tile and bleed shapes.
+   The form may be odd. The fit is always perfect: strokes, gaps, contrast, and shadow direction never vary. */
+@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion, cp.motifs;
+
+@layer cp.motifs {
+	:root {
+		--motif-crisp: 4px;
+		--motif-sweep: 32px;
+		--motif-stripe-a: var(--line-muted);
+		--motif-stripe-b: var(--bg-2);
+		--motif-ticket-cutout: var(--bg);
+		--motif-tilt: -2.5deg;
+		--motif-sticker-tilt: 6deg;
+		--motif-squiggle-color: var(--line-c);
+		--motif-stack-tilt: 2deg;
+		--motif-stack-reserve: 16px;
+		--motif-stack-fill: var(--peri-fill);
+		--motif-bleed-fill: var(--coral-fill);
+		--motif-bleed-r: 160px;
+	}
+
+	/* Asymmetric corner radius utilities (crisp 4px corners paired with one sweeping editorial corner) */
+
+	.corner-sweep-tr {
+		border-radius: var(--motif-crisp) var(--motif-sweep) var(--motif-crisp) var(--motif-crisp);
+	}
+
+	.corner-sweep-tl {
+		border-radius: var(--motif-sweep) var(--motif-crisp) var(--motif-crisp) var(--motif-crisp);
+	}
+
+	.corner-sweep-br {
+		border-radius: var(--motif-crisp) var(--motif-crisp) var(--motif-sweep) var(--motif-crisp);
+	}
+
+	.corner-sweep-bl {
+		border-radius: var(--motif-crisp) var(--motif-crisp) var(--motif-crisp) var(--motif-sweep);
+	}
+
+	/* Expressive editorial links: 2px --cobalt underline shifting down and flipping to coral ink on hover.
+	   Uses --coral-text (#f2a28c dark, #a8361c light) so the hover underline holds WCAG AA in both themes. */
+
+	.link-expressive {
+		color: var(--ink);
+		font-weight: 600;
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--cobalt);
+		text-underline-offset: 3px;
+		text-decoration-skip-ink: auto;
+		overflow-wrap: anywhere;
+	}
+
+	.link-expressive:focus-visible {
+		text-decoration-color: var(--coral-text);
+	}
+
+	@media (hover: hover) {
+		.link-expressive:hover {
+			text-decoration-color: var(--coral-text);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.link-expressive {
+			transition:
+				text-decoration-color var(--duration-hover) ease,
+				text-underline-offset var(--duration-hover) var(--ease-spring);
+		}
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.link-expressive:hover {
+			text-underline-offset: 6px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.link-expressive {
+			transition: none;
+		}
+	}
+
+	/* Organic highlighter mark (butter 11.16:1 and mint 9.77:1 with #261d38 --on-accent ink) */
+
+	.highlight {
+		padding: 0.06em 0.36em;
+		border: 1px solid color-mix(in srgb, var(--on-accent) 28%, transparent);
+		border-radius: 0.2em 0.6em 0.2em 0.6em;
+		background: var(--butter-fill);
+		color: var(--on-accent);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.highlight[data-tone="butter"] {
+		background: var(--butter-fill);
+	}
+
+	.highlight[data-tone="mint"] {
+		background: var(--mint-fill);
+	}
+
+	.highlight a:not(.btn) {
+		color: var(--on-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 2px;
+		text-decoration-color: var(--on-accent);
+	}
+
+	.highlight a:not(.btn):focus-visible {
+		outline-color: var(--on-accent);
+	}
+
+	/* Cycling 4-shape geometric list markers:
+	   1. coral circle, 2. tilted butter square, 3. mint arch, 4. peri (or sakura) leaf */
+
+	.list-geometric {
+		list-style: none;
+		margin: 0 0 12px;
+		padding-left: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.list-geometric > li {
+		position: relative;
+		margin: 0;
+		padding-left: 24px;
+	}
+
+	.list-geometric > li::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 0.42em;
+		width: 11px;
+		height: 11px;
+		border: 1.5px solid var(--line-c);
+	}
+
+	.list-geometric > li:nth-child(4n + 1)::before {
+		background: var(--coral-fill);
+		border-radius: 50%;
+	}
+
+	.list-geometric > li:nth-child(4n + 2)::before {
+		background: var(--butter-fill);
+		border-radius: 2px;
+		transform: rotate(15deg);
+	}
+
+	.list-geometric > li:nth-child(4n + 3)::before {
+		background: var(--mint-fill);
+		border-radius: 999px 999px 2px 2px;
+	}
+
+	.list-geometric > li:nth-child(4n + 4)::before {
+		background: var(--peri-fill);
+		border-radius: 999px 2px 999px 2px;
+	}
+
+	.list-geometric[data-leaf="sakura"] > li:nth-child(4n + 4)::before {
+		background: var(--sakura-fill);
+	}
+
+	/* Print accent 1: subtle diagonal stripe edge (edge band only, never behind body text) */
+
+	.accent-stripe-edge {
+		position: relative;
+		overflow: hidden;
+		padding-left: 28px;
+	}
+
+	.accent-stripe-edge::before {
+		content: "";
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 12px;
+		border-right: var(--border-hairline);
+		background: repeating-linear-gradient(
+			-45deg,
+			var(--motif-stripe-a) 0 4px,
+			var(--motif-stripe-b) 4px 8px
+		);
+		pointer-events: none;
+	}
+
+	.accent-stripe-edge[data-tone="coral"] {
+		--motif-stripe-a: var(--coral-text);
+	}
+
+	.accent-stripe-edge[data-tone="butter"] {
+		--motif-stripe-a: var(--butter-text);
+	}
+
+	.accent-stripe-edge[data-tone="mint"] {
+		--motif-stripe-a: var(--mint-text);
+	}
+
+	.accent-stripe-edge[data-tone="peri"] {
+		--motif-stripe-a: var(--peri-text);
+	}
+
+	.accent-stripe-edge[data-tone="sakura"] {
+		--motif-stripe-a: var(--sakura-text);
+	}
+
+	.accent-stripe-edge[data-tone="violet"] {
+		--motif-stripe-a: var(--violet-text);
+	}
+
+	/* Print accent 2: tonal risograph polka-dot patch (preserves background-color;
+	   --ink holds 8.51:1 dark / 10.44:1 light and --ink-2 holds 5.18:1 dark / 4.66:1 light over dot pigment) */
+
+	.accent-dots {
+		background-image:
+			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px),
+			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px);
+		background-position:
+			0 0,
+			8px 8px;
+		background-size: 16px 16px;
+	}
+
+	/* Print accent 3: perforated ticket CTA container with pure-CSS semicircular inked notches */
+
+	.ticket {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: stretch;
+		border: var(--border-loud);
+		border-radius: var(--radius);
+		background: var(--card);
+		color: var(--ink);
+		box-shadow: var(--shadow);
+	}
+
+	.ticket-main {
+		min-width: 0;
+		padding: 18px 20px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 6px;
+		border-radius: calc(var(--radius) - 2.5px) 0 0 calc(var(--radius) - 2.5px);
+	}
+
+	.ticket-stub {
+		position: relative;
+		padding: 18px 22px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		border-left: 2px dashed var(--line-muted);
+		border-radius: 0 calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px) 0;
+		background: var(--bg-2);
+		color: var(--ink);
+	}
+
+	.ticket-stub::before,
+	.ticket-stub::after {
+		content: "";
+		position: absolute;
+		left: -10px;
+		width: 18px;
+		height: 9px;
+		background: var(--motif-ticket-cutout);
+		border: var(--border-loud);
+		pointer-events: none;
+	}
+
+	.ticket-stub::before {
+		top: -2.5px;
+		border-top: 0;
+		border-radius: 0 0 18px 18px;
+	}
+
+	.ticket-stub::after {
+		bottom: -2.5px;
+		border-bottom: 0;
+		border-radius: 18px 18px 0 0;
+	}
+
+	.ticket[data-tone="butter"] .ticket-stub {
+		background: var(--butter-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="mint"] .ticket-stub {
+		background: var(--mint-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="coral"] .ticket-stub {
+		background: var(--coral-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="peri"] .ticket-stub {
+		background: var(--peri-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="sakura"] .ticket-stub {
+		background: var(--sakura-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="violet"] .ticket-stub {
+		background: var(--violet-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		.text-muted {
+		color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		a:not(.btn) {
+		color: var(--on-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 2px;
+		text-decoration-color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		:focus-visible {
+		outline-color: var(--on-accent);
+	}
+
+	@media (max-width: 600px) {
+		.ticket {
+			grid-template-columns: 1fr;
+		}
+
+		.ticket-main {
+			border-radius: calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px) 0 0;
+		}
+
+		.ticket-stub {
+			border-left: 0;
+			border-top: 2px dashed var(--line-muted);
+			border-radius: 0 0 calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px);
+		}
+
+		.ticket-stub::before,
+		.ticket-stub::after {
+			top: -10px;
+			bottom: auto;
+			width: 9px;
+			height: 18px;
+		}
+
+		.ticket-stub::before {
+			left: -2.5px;
+			border-top: var(--border-loud);
+			border-left: 0;
+			border-radius: 0 18px 18px 0;
+		}
+
+		.ticket-stub::after {
+			left: auto;
+			right: -2.5px;
+			border-bottom: var(--border-loud);
+			border-right: 0;
+			border-radius: 18px 0 0 18px;
+		}
+	}
+
+	/* Level 2 accent: tilt. A small, deliberate rotation on one badge, card, or figure per view.
+	   Rotation is static (not motion) so it holds under reduced motion. Never tilt form fields or table rows. */
+
+	.tilt {
+		transform: rotate(var(--motif-tilt));
+	}
+
+	.tilt[data-tilt="right"] {
+		--motif-tilt: 2.5deg;
+	}
+
+	.tilt[data-tilt="slight"] {
+		--motif-tilt: -1.25deg;
+	}
+
+	/* Level 2 accent: sticker. A Loud pastel seal that overhangs the top-right edge of its positioned parent.
+	   Decorative or a short label only. The parent needs position: relative (or use .has-sticker). */
+
+	.has-sticker {
+		position: relative;
+	}
+
+	.sticker {
+		position: absolute;
+		top: -14px;
+		right: -10px;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 12px;
+		border: var(--border-loud);
+		border-radius: var(--radius-pill);
+		background-color: var(--butter-fill);
+		background-image: var(--glaze);
+		background-size: var(--glaze-size);
+		background-position: var(--glaze-position);
+		color: var(--on-accent);
+		box-shadow: var(--shadow);
+		font-family: var(--font-display);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		transform: rotate(var(--motif-sticker-tilt));
+	}
+
+	.sticker[data-tone="mint"] {
+		background-color: var(--mint-fill);
+	}
+
+	.sticker[data-tone="coral"] {
+		background-color: var(--coral-fill);
+	}
+
+	.sticker[data-tone="peri"] {
+		background-color: var(--peri-fill);
+	}
+
+	.sticker[data-tone="sakura"] {
+		background-color: var(--sakura-fill);
+	}
+
+	.sticker[data-tone="violet"] {
+		background-color: var(--violet-fill);
+	}
+
+	.sticker[data-side="left"] {
+		right: auto;
+		left: -10px;
+		--motif-sticker-tilt: -6deg;
+	}
+
+	/* Level 2 accent: squiggle rule. A laser-cut wave divider drawn as a mask so it takes any ink token.
+	   The wave ships as a same-origin asset (assets/squiggle.svg) so it survives img-src 'self'.
+	   Without mask support, or in forced colors, it falls back to a plain 2.5px rule.
+	   Decorative: use on <hr> or with aria-hidden="true". */
+
+	.squiggle {
+		display: block;
+		width: 100%;
+		height: 0;
+		margin: 20px 0;
+		border: 0;
+		border-top: 2.5px solid var(--motif-squiggle-color);
+	}
+
+	@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+		.squiggle {
+			height: 12px;
+			border-top: 0;
+			background-color: var(--motif-squiggle-color);
+			-webkit-mask: url("../assets/squiggle.svg") repeat-x left center / 24px 12px;
+			mask: url("../assets/squiggle.svg") repeat-x left center / 24px 12px;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.squiggle {
+			height: 0;
+			border-top: 2.5px solid CanvasText;
+			-webkit-mask: none;
+			mask: none;
+		}
+	}
+
+	.squiggle[data-tone="coral"] {
+		--motif-squiggle-color: var(--coral-text);
+	}
+
+	.squiggle[data-tone="peri"] {
+		--motif-squiggle-color: var(--peri-text);
+	}
+
+	.squiggle[data-tone="mint"] {
+		--motif-squiggle-color: var(--mint-text);
+	}
+
+	.squiggle[data-tone="muted"] {
+		--motif-squiggle-color: var(--line-muted);
+	}
+
+	.squiggle[data-length="short"] {
+		width: 96px;
+	}
+
+	/* Level 3 provocation: stacked tile. A wrapper that seats a second pastel porcelain tile behind its child card,
+	   pivoted on the card's bottom-left corner so it slips out to the right and below, never to the left or top.
+	   The wrapper reserves that space (--motif-stack-reserve) so the slip never causes horizontal scrolling for cards
+	   up to about 450px tall (right slip is roughly height x sin(tilt)). The tile edge is inked and casts no shadow,
+	   so the ink shadow direction stays single. Landing and editorial surfaces only, at most one per page.
+	   Usage: <div class="stack-tile"><article class="card-loud">...</article></div>. */
+
+	.stack-tile {
+		position: relative;
+		isolation: isolate;
+		padding-inline-end: var(--motif-stack-reserve);
+		padding-block-end: var(--motif-stack-reserve);
+	}
+
+	.stack-tile > * {
+		position: relative;
+	}
+
+	.stack-tile::before {
+		content: "";
+		position: absolute;
+		inset: 0 var(--motif-stack-reserve) var(--motif-stack-reserve) 0;
+		z-index: -1;
+		border: var(--border-loud);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
+		background-color: var(--motif-stack-fill);
+		background-image: var(--glaze);
+		background-size: var(--glaze-size);
+		background-position: var(--glaze-position);
+		transform-origin: 0 100%;
+		transform: rotate(var(--motif-stack-tilt));
+		pointer-events: none;
+	}
+
+	.stack-tile[data-tilt="left"] {
+		padding-inline: var(--motif-stack-reserve) 0;
+	}
+
+	.stack-tile[data-tilt="left"]::before {
+		inset: 0 0 var(--motif-stack-reserve) var(--motif-stack-reserve);
+		transform-origin: 100% 100%;
+		transform: rotate(calc(var(--motif-stack-tilt) * -1));
+	}
+
+	.stack-tile[data-tone="coral"] {
+		--motif-stack-fill: var(--coral-fill);
+	}
+
+	.stack-tile[data-tone="butter"] {
+		--motif-stack-fill: var(--butter-fill);
+	}
+
+	.stack-tile[data-tone="mint"] {
+		--motif-stack-fill: var(--mint-fill);
+	}
+
+	.stack-tile[data-tone="sakura"] {
+		--motif-stack-fill: var(--sakura-fill);
+	}
+
+	/* Level 3 provocation: bleed shape. An oversized inked circle cropped by its container edge.
+	   The shape is painted as a gradient on an inset: 0 decoration layer, so it is clipped by its own box and the
+	   container never needs overflow: hidden (child Loud shadows and focus outlines stay intact).
+	   Text that overlaps the shape must sit on a .bleed-label plate (opaque --bg, ink type) so it holds AA.
+	   Landing and editorial surfaces only, never behind body copy. */
+
+	.bleed {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.bleed::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background: radial-gradient(
+			circle var(--motif-bleed-r) at calc(100% - var(--motif-bleed-r) * 0.44) calc(var(--motif-bleed-r) * 0.36),
+			var(--motif-bleed-fill) calc(var(--motif-bleed-r) - 2.5px),
+			var(--line-c) calc(var(--motif-bleed-r) - 2.5px) var(--motif-bleed-r),
+			transparent calc(var(--motif-bleed-r) + 0.5px)
+		);
+		pointer-events: none;
+	}
+
+	.bleed[data-shape="half"]::after {
+		background: radial-gradient(
+			circle var(--motif-bleed-r) at calc(92% - var(--motif-bleed-r)) 100%,
+			var(--motif-bleed-fill) calc(var(--motif-bleed-r) - 2.5px),
+			var(--line-c) calc(var(--motif-bleed-r) - 2.5px) var(--motif-bleed-r),
+			transparent calc(var(--motif-bleed-r) + 0.5px)
+		);
+	}
+
+	.bleed-label {
+		display: inline;
+		padding: 0.04em 0.18em;
+		background: var(--bg);
+		color: var(--ink);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.bleed[data-tone="butter"] {
+		--motif-bleed-fill: var(--butter-fill);
+	}
+
+	.bleed[data-tone="peri"] {
+		--motif-bleed-fill: var(--peri-fill);
+	}
+
+	.bleed[data-tone="mint"] {
+		--motif-bleed-fill: var(--mint-fill);
+	}
+
+	.bleed[data-tone="sakura"] {
+		--motif-bleed-fill: var(--sakura-fill);
+	}
+
+	@media (max-width: 600px) {
+		.bleed {
+			--motif-bleed-r: 100px;
+		}
+
+		.stack-tile {
+			--motif-stack-tilt: 1.25deg;
+			--motif-stack-reserve: 12px;
+		}
+	}
+
+	@media (prefers-contrast: more) {
+		.bleed::after,
+		.stack-tile::before {
+			display: none;
+		}
+	}
+}

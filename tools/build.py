@@ -35,13 +35,11 @@ SERIES = [
     "all-thats-left-is-taste",
 ]
 
-# Three arrangements of the hero's decorative shapes, used in turn.
-# They stay in the right quarter of the hero, clear of the title.
-DECO = [
-    [("ring", "top: 10%; right: 5vw; width: 13vw"), ("tri", "top: 58%; right: 21vw; width: 4vw"), ("circle", "bottom: 10%; right: 7vw; width: 7vw")],
-    [("circle", "top: 12%; right: 9vw; width: 9vw"), ("diamond", "top: 62%; right: 20vw; width: 3.2vw"), ("ring", "bottom: -7vw; right: 4vw; width: 13vw")],
-    [("tri", "top: 14%; right: 6vw; width: 8vw"), ("ring", "top: 40%; right: 13vw; width: 9vw"), ("diamond", "bottom: 14%; right: 5vw; width: 4vw")],
-]
+# Each essay hero carries the page's one provocation: a crunchy-plum bleed shape, in one of these pastels in turn.
+BLEED = ["coral", "butter", "peri", "mint", "sakura"]
+
+# The crunchy-plum inline mark: coral circle, butter diamond, periwinkle triangle.
+MARK = '<svg class="mark" viewBox="0 0 64 24" aria-hidden="true"><circle class="mark-coral" cx="10" cy="12" r="7"/><polygon class="mark-butter" points="32,3.5 40.5,12 32,20.5 23.5,12"/><path class="mark-peri" d="M47 18.5 L54 5.5 L61 18.5 Z"/></svg>'
 
 
 def version(name):
@@ -72,9 +70,7 @@ def page(essay, index, essays, v):
         kicker = "The series · Start here"
     else:
         kicker = f'<a href="{OVERVIEW}.html">Runtime alignment</a> · {essay["kicker"]}'
-    deco = "\n".join(
-        f'    <span class="deco {shape}" style="{place}; aspect-ratio: 1"></span>' for shape, place in DECO[index % len(DECO)]
-    )
+    tone = BLEED[index % len(BLEED)]
     prev_, next_ = (essays[index - 1] if index else None), (essays[index + 1] if index + 1 < len(essays) else None)
     turn = []
     if prev_:
@@ -107,8 +103,9 @@ def page(essay, index, essays, v):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="../vendor/crunchy-plum/tokens.css?v={v["vendor/crunchy-plum/tokens.css"]}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/dist/bundle.css?v={v["vendor/crunchy-plum/dist/bundle.css"]}">
+  <link rel="stylesheet" href="../vendor/crunchy-plum/css/motifs.css?v={v["vendor/crunchy-plum/css/motifs.css"]}">
   <link rel="stylesheet" href="../style.css?v={v["style.css"]}">
   <link rel="stylesheet" href="../essay.css?v={v["essay.css"]}">
   <script src="../theme.js?v={v["theme.js"]}"></script>
@@ -118,18 +115,18 @@ def page(essay, index, essays, v):
   <div class="progress" aria-hidden="true"></div>
 
   <header class="masthead">
-    <a class="home" href="../" aria-label="{AUTHOR}, home">
-      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mark-name">{AUTHOR}</span>
+    <a class="brand" href="../" aria-label="{AUTHOR}, home">
+      {MARK}
+      <span class="brand-name">{AUTHOR}</span>
     </a>
     <nav aria-label="Site">
-      <a href="../#writing">writing</a>
-      <a href="../#about">about</a>
-      <a href="../#contact">contact</a>
+      <a class="nav-link" href="../#writing">writing</a>
+      <a class="nav-link" href="../#about">about</a>
+      <a class="nav-link" href="../#contact">contact</a>
     </nav>
   </header>
 
-  <header class="essay-hero{" tall" if essay.get("tall") else ""}">
-{deco}
+  <header class="essay-hero bleed{" tall" if essay.get("tall") else ""}" data-tone="{tone}">
     <p class="kicker rise">{kicker}</p>
     <h1 class="title rise">{essay["title"]}</h1>
     <p class="dek rise">{essay["dek"]}</p>
@@ -207,7 +204,7 @@ def sitemap(essays):
 
 def main():
     essays = [load(slug) for slug in SERIES]
-    v = {name: version(name) for name in ("vendor/crunchy-plum/tokens.css", "style.css", "essay.css", "essay.js", "theme.js")}
+    v = {name: version(name) for name in ("vendor/crunchy-plum/css/tokens.css", "vendor/crunchy-plum/dist/bundle.css", "vendor/crunchy-plum/css/motifs.css", "style.css", "essay.css", "essay.js", "theme.js")}
 
     for i, essay in enumerate(essays):
         (site / "writing" / f'{essay["slug"]}.html').write_text(page(essay, i, essays, v))

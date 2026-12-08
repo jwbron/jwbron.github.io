@@ -18,23 +18,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-  <link rel="stylesheet" href="vendor/crunchy-plum/tokens.css?v=b3bab43c">
-  <link rel="stylesheet" href="style.css?v=38e87a74">
-  <script src="theme.js?v=a2d527c1"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="vendor/crunchy-plum/dist/bundle.css?v=1fc5e440">
+  <link rel="stylesheet" href="vendor/crunchy-plum/css/motifs.css?v=364a9d10">
+  <link rel="stylesheet" href="style.css?v=9b5d17b9">
+  <script src="theme.js?v=7be2ddca"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- The hero carries the name on this page, so the masthead shows only the mark. -->
   <header class="masthead on-home">
-    <a class="home" href="#main" aria-label="James Wiesebron, home">
-      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mark-name">James Wiesebron</span>
+    <a class="brand" href="#main" aria-label="James Wiesebron, home">
+      <svg class="mark" viewBox="0 0 64 24" aria-hidden="true"><circle class="mark-coral" cx="10" cy="12" r="7"/><polygon class="mark-butter" points="32,3.5 40.5,12 32,20.5 23.5,12"/><path class="mark-peri" d="M47 18.5 L54 5.5 L61 18.5 Z"/></svg>
+      <span class="brand-name">James Wiesebron</span>
     </a>
     <nav aria-label="Sections">
-      <a href="#writing">writing</a>
-      <a href="#about">about</a>
-      <a href="#contact">contact</a>
+      <a class="nav-link" href="#writing">writing</a>
+      <a class="nav-link" href="#about">about</a>
+      <a class="nav-link" href="#contact">contact</a>
     </nav>
   </header>
 
@@ -42,18 +44,17 @@
     <section class="hero" aria-labelledby="name">
       <iframe class="river" src="river/?embed" title="Slop River, a short walk across a river you can play"></iframe>
       <div class="hero-art" aria-hidden="true">
-        <span class="arc"></span>
         <span class="half"></span>
       </div>
 
       <h1 id="name" class="spine"><span>James</span> <span>Wiesebron</span></h1>
 
       <div class="hero-body">
-        <p class="statement">I help teams <mark>trust AI agents</mark> with <mark class="m2">real work</mark>.</p>
+        <p class="statement">I help teams <span class="highlight">trust AI agents</span> with real work.</p>
         <p class="lede">I'm a software engineer on the Applied AI team at WorkOS. I build the tools and guardrails that let teams hand real work to AI agents, and I teach people to use them well. Before that, I spent ten years building the platforms engineering teams run on.</p>
         <p class="ra-note">My focus is runtime alignment: keeping AI agents doing what you actually intended while they work, within limits they can't cross and with work you can check.</p>
         <p class="go">
-          <a href="#writing">Read the essays <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#writing">Read the essays <span aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
@@ -61,7 +62,7 @@
     <section id="writing" class="writing" aria-labelledby="writing-title">
       <h2 id="writing-title" class="heading">Writing</h2>
       <p class="series-intro">A series on runtime alignment: how to keep agents doing what you intended, finishing the job and staying trustworthy.</p>
-      <ul class="posts">
+      <ul class="posts list-geometric" role="list">
         <!-- essays:start -->
         <li>
           <a href="writing/intentional-agentic-work.html">Runtime alignment and intentional agentic work</a>
@@ -126,25 +127,25 @@
       <h2 id="about-title" class="heading">What I work on</h2>
 
       <div class="panels">
-        <article class="panel guard">
+        <article class="panel card-loud accent-stripe-edge guard" data-tone="coral">
           <h3>Guardrails and safe connectors</h3>
           <p>I give agents access to tools, integrations and data through connections they can't misuse. They only get the access a task needs, and a person approves the decisions that matter.</p>
           <p>I've spent years working with sensitive student, health and financial data.</p>
         </article>
-        <article class="panel evals">
-          <h3>Evaluations and cost</h3>
+        <article class="panel card evals">
+          <h3 class="text-mint">Evaluations and cost</h3>
           <p>Repeatable tests of how agents and models actually perform, with cost tracked per model. I break spend down by model, role and phase, so it's clear what each workflow costs.</p>
         </article>
-        <article class="panel review">
-          <h3>Review agents that help</h3>
+        <article class="panel card review">
+          <h3 class="text-violet">Review agents that help</h3>
           <p>Agents that check work before anyone relies on it, whether that's a contract, a research memo, a report or code. Findings are checked against the source before they reach a person, follow-ups only look at what changed, and the people using it shape how it works. The AI code reviewer I built covered every pull request at about a fifth of the estimated cost of the managed tool it replaced.</p>
         </article>
-        <article class="panel training">
-          <h3>Teaching and adoption</h3>
+        <article class="panel card training">
+          <h3 class="text-sakura">Teaching and adoption</h3>
           <p>I teach teams, engineers and non-engineers alike, to work well with AI, set practical best practices, and keep the tools simple enough that they stick.</p>
         </article>
-        <article class="panel delivery">
-          <h3>Faster, cheaper delivery</h3>
+        <article class="panel card delivery">
+          <h3 class="text-butter">Faster, cheaper delivery</h3>
           <p>Build, test and deployment pipelines and cloud platforms that are quick, cheap to run and easy for a team to own. My self-hosted CI runners at Khan Academy cut compute costs in half.</p>
         </article>
       </div>
@@ -153,13 +154,19 @@
     <section id="approach" class="approach" aria-labelledby="approach-title">
       <div class="approach-head">
         <h2 id="approach-title" class="heading">How I work</h2>
-        <div class="stamp" aria-hidden="true">
-          <div class="stamp-art">
-            <span class="s-sun"></span>
-            <span class="s-peak p1"></span>
-            <span class="s-peak p2"></span>
-            <span class="s-lake"></span>
-          </div>
+        <div class="stamp card-loud tilt" data-tilt="right" aria-hidden="true">
+          <svg class="stamp-art" viewBox="0 0 90 100">
+            <defs><clipPath id="stamp-clip"><rect x="1" y="1" width="88" height="98" rx="5"/></clipPath></defs>
+            <g clip-path="url(#stamp-clip)">
+              <rect class="s-sky" x="1" y="1" width="88" height="98"/>
+              <circle class="s-sun" cx="62" cy="27" r="13"/>
+              <path class="s-far" d="M-8 76 L25 26 L58 76 Z"/>
+              <path class="s-near" d="M30 76 L66 22 L102 76 Z"/>
+              <rect class="s-lake" x="-2" y="76" width="94" height="26"/>
+              <path class="s-wave" d="M10 85 H46 M38 93 H80"/>
+            </g>
+            <rect class="s-frame" x="1" y="1" width="88" height="98" rx="5"/>
+          </svg>
         </div>
       </div>
       <ol class="steps">
@@ -171,12 +178,12 @@
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="ticket">
+      <div class="ticket" data-tone="butter">
         <div class="ticket-main">
           <h2 id="contact-title">Talk shop</h2>
           <p>I'm a software engineer on the Applied AI team at WorkOS, based in South Lake Tahoe. If you're working on agents, evals or developer tooling, I'd like to hear about it.</p>
         </div>
-        <ul class="ticket-stub">
+        <ul class="ticket-stub" role="list">
           <li><a href="mailto:jwiesebron@pm.me">jwiesebron@pm.me</a></li>
           <li><a href="https://github.com/jwbron">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/james-wiesebron/">LinkedIn</a></li>
