@@ -32,6 +32,7 @@ SERIES = [
     "code-owns-the-clock",
     "stop-telling-agents",
     "connectors-agents-cant-misuse",
+    "all-thats-left-is-taste",
 ]
 
 # Three arrangements of the hero's decorative shapes, used in turn.

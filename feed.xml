@@ -5,8 +5,16 @@
   <link href="https://jameswiesebron.com/"/>
   <link rel="self" href="https://jameswiesebron.com/feed.xml"/>
   <id>https://jameswiesebron.com/</id>
-  <updated>2026-11-15T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>James Wiesebron</name></author>
+  <entry>
+    <title>All that&#x27;s left is taste</title>
+    <link href="https://jameswiesebron.com/writing/all-thats-left-is-taste.html"/>
+    <id>https://jameswiesebron.com/writing/all-thats-left-is-taste.html</id>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>AI made producing work nearly free. What remains is taste, and taste comes from one person&#x27;s life, which is why the human in the work still matters.</summary>
+  </entry>
   <entry>
     <title>&quot;Nothing to decide&quot; is a claim</title>
     <link href="https://jameswiesebron.com/writing/nothing-to-decide-is-a-claim.html"/>
