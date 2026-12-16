@@ -19,9 +19,12 @@ src = site / "tools" / "essays"
 URL = "https://jameswiesebron.com"
 AUTHOR = "James Wiesebron"
 OVERVIEW = "intentional-agentic-work"
+# The series opens here, ahead of the overview: the short, everyday answer before the framework.
+FIRST = "how-i-work-with-agents"
 
-# Reading order. The overview comes first and every other essay links back to it.
+# Reading order. FIRST opens the series, then the overview, which every later essay links back to.
 SERIES = [
+    FIRST,
     OVERVIEW,
     "attention-is-all-you-need-to-protect",
     "give-agents-a-contract",
@@ -65,9 +68,11 @@ def page(essay, index, essays, v):
     esc = lambda s: html.escape(s, quote=True)
     slug = essay["slug"]
     title = f'{essay["title"]} · {AUTHOR}'
-    if slug == OVERVIEW:
-        title = f"Runtime alignment and intentional agentic work · {AUTHOR}"
+    if slug == FIRST:
         kicker = "The series · Start here"
+    elif slug == OVERVIEW:
+        title = f"Runtime alignment and intentional agentic work · {AUTHOR}"
+        kicker = "The series · Overview"
     else:
         kicker = f'<a href="{OVERVIEW}.html">Runtime alignment</a> · {essay["kicker"]}'
     tone = BLEED[index % len(BLEED)]
@@ -79,6 +84,8 @@ def page(essay, index, essays, v):
         turn.append(f'    <a class="next" href="{next_["slug"]}.html"><span>Next</span><b>{next_["title"]}</b></a>')
     series_line = (
         "This is the start of a series on runtime alignment."
+        if slug == FIRST
+        else f'Part of a series on runtime alignment that <a href="{FIRST}.html">starts here</a>.'
         if slug == OVERVIEW
         else f'Part of a series on <a href="{OVERVIEW}.html">runtime alignment</a>.'
     )
@@ -130,7 +137,7 @@ def page(essay, index, essays, v):
     <p class="kicker rise">{kicker}</p>
     <h1 class="title rise">{essay["title"]}</h1>
     <p class="dek rise">{essay["dek"]}</p>
-    <p class="byline rise">{AUTHOR} · <time datetime="{essay["date"]}">{long_date(essay["day"])}</time> · {essay["examples"]}</p>
+    <p class="byline rise">{AUTHOR} · <time datetime="{essay["date"]}">{long_date(essay["day"])}</time>{" · " + essay["examples"] if essay.get("examples") else ""}</p>
   </header>
 
   <main id="post">
@@ -160,7 +167,7 @@ def home_list(essays):
     items = []
     for essay in essays:
         name = "Runtime alignment and intentional agentic work" if essay["slug"] == OVERVIEW else essay["title"]
-        note = " Start here." if essay["slug"] == OVERVIEW else ""
+        note = " Start here." if essay["slug"] == FIRST else ""
         items.append(
             f'        <li>\n          <a href="writing/{essay["slug"]}.html">{name}</a>\n'
             f'          <p>{essay["dek"]}{note}</p>\n'
